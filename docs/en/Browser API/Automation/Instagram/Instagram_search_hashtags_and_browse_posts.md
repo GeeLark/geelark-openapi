@@ -2,6 +2,17 @@
 
 - `http://localhost:40185/api/v1/browser/task/instagramSearch`
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Request method
 
 
@@ -13,7 +24,7 @@
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-|eid|Yes|string|Environment ID|497652752864775437|
+|eid|Yes|string|Profile ID|497652752864775437|
 |name|No|string|Task name, maximum 128 characters|myTask|
 |remark|No|string|Remark, maximum 200 characters|myRemark|
 |scheduleAt|Yes|integer|Schedule time, second-level timestamp|1741846843|
@@ -44,3 +55,13 @@
     }
 }
 ```
+
+## Related APIs
+
+- [Query task](../Task%20Management/Query_task.md)
+- [Task detail](../Task%20Management/Query_task_details.md)
+- [Cancel task](../Task%20Management/Cancel_task.md)
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

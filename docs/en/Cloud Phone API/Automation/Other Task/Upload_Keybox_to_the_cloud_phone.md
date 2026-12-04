@@ -28,7 +28,7 @@ Required headers:
 | remark | No | string | Remarks, up to 200 characters |
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
-| files | Yes | \[\]string | Files, up to 100, refer to the User Guide - File Upload for creating automation tasks |
+| files | Yes | \[\]string | Files, up to 1, refer to the User Guide - File Upload for creating automation tasks |
 
 ## Request Example
 
@@ -68,7 +68,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

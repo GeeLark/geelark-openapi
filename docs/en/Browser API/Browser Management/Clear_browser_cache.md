@@ -1,6 +1,6 @@
 ## API Description
 
-Clears the local cache of the specified browser environment. For data security, please ensure this API is used when the browser environment is not open. If the disk space is insufficient, this API can be used to clear the cache to free up space.
+Clears the local cache of the specified browser profile. For data security, please ensure this API is used when the browser profile is not open. If the disk space is insufficient, this API can be used to clear the cache to free up space.
 
 ## Request URL
 
@@ -9,6 +9,17 @@ Clears the local cache of the specified browser environment. For data security, 
 ## Request Method
 
 - POST
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request Parameters
 

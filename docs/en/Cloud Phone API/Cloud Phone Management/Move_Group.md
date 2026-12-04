@@ -1,6 +1,6 @@
 ## API Description
 
-API: Move Group.
+Move Group
 
 ## Request URL
 

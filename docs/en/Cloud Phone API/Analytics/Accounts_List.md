@@ -27,7 +27,7 @@ Required headers:
 | page | Yes | integer | Page number | 1 |
 | pageSize | Yes | integer | Number of items per page (1–100) | 10 |
 | account | No | string | Account name | tk\_acc |
-| channel | No | integer | Platform, if not provided all platforms are included | 0: TikTok 1: YouTube 2: Instagram |
+| channel | No | integer | Platform, if not provided all platforms are included | 0: TikTok 1: YouTube 2: Instagram, 4: Reddit |
 | userAccount | No | string | Operator account | abc@gmail.com |
 
 ## Request Example
@@ -56,7 +56,14 @@ Required headers:
                 "remark": "remark",
                 "operator": "xxx",
                 "created_time": 1746608069,
-                "updated_time": 1746608069
+                "updated_time": 1746608069,
+                "tags": [
+                    {
+                        "id": "123",
+                        "name": "vip",
+                        "color": 1
+                    }
+                ]
             }
         ],
         "total": 1,

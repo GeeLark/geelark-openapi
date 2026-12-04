@@ -28,6 +28,8 @@
 | title | 是 |string|标题，最多100字 |
 | description | 是 |string|描述，最多5000字 |
 | video | 是 |string|视频，上传视频请参考 [上传临时文件到GeeLark](https://open.geelark.cn/api/upload-getUrl)  |
+|isDisclosureMandatory|否|bool|是否强制公开，默认false|
+|waitTimeAfterPublishing|否|integer|发布后等待时间，单位：分钟，可选值：[0, 100]|
 
 ## 请求示例
 ```json
@@ -38,7 +40,8 @@
  "id":"557536075321468390",
  "title":"title",
  "description":"description",
- "video": "https://material.geelark.cn/a.mp4"
+ "video": "https://material.geelark.cn/a.mp4",
+ "waitTimeAfterPublishing": 5
 }
 ```
 

@@ -1,6 +1,6 @@
 ## API Description
 
-API: Upload temporary files to GeeLark.
+Upload temporary files to GeeLark (Expires in 3 days),if need to save for a longer time, please upload it to the [Library](https://open.geelark.com/api/get-material-upload-url "Library").
 
 ## Request URL
 
@@ -42,7 +42,7 @@ Required headers:
  "code": 0,
  "msg": "success",
  "data": {
- "uploadUrl": "http://42-studio-prod.oss-cn-hangzhou.aliyuncs.com/open-upload%2F497521349346987872%2F20240730%2Fe2u5amyB.mp4?Expires=1722310832&OSSAccessKeyId=LTAI5t7JzQBfi1nV3HbsKojG&Signature=HGBVqTUfXcUAthLPnO3ZYIVnAxg%3D",
+ "uploadUrl": "http://42-studio-prod.oss-cn-hangzhou.aliyuncs.com/open-upload%2F497521349346987872%2F20240730%2Fe2u5amyB.mp4?Expires=1722310832&OSSAccessKeyId=akakakakak&Signature=HGBVqTUfXcUAthLPnO3ZYIVnAxg%3D",
  "resourceUrl": "https://material-prod.geelark.cn/open-upload/497521349346987872/20240730/e2u5amyB.mp4"
  }
 }

@@ -32,6 +32,7 @@ Required headers:
 | description | No |string|Description |
 | images | Yes | \[\]string | Images, to upload images, please refer to [Upload Temporary Files to GeeLark](https://open.geelark.com/api/upload-getUrl)|
 | community | Yes |string|Community |
+|flair|No|string|flair, up to 100 characters|
 
 ## Request Example
 
@@ -74,7 +75,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

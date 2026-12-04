@@ -24,7 +24,7 @@ Required headers:
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| id | Yes | string | Cloud phone environment ID (Currently supports only Android 12 , 13, 14, 15 devices) | 526209711930868736 |
+| id | Yes | string | Cloud phone profile ID (Currently supports only Android 12 , 13, 14, 15, 16 devices) | 526209711930868736 |
 | phoneNumber | Yes | string | Phone number | +17723504471 |
 | text | Yes | string | SMS content | xxxx |
 

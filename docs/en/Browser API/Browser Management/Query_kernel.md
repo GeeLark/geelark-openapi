@@ -12,6 +12,17 @@ Query and return the current kernel list.
 
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Response Example
 
 ```json
@@ -27,3 +38,7 @@ Query and return the current kernel list.
 	]
 }
 ```
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

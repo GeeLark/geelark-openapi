@@ -1,6 +1,6 @@
 ## API Description
 
-Query account balance, this API has a rate limit of 10 requests per minute.
+Query the account balance. This API is limited to 10 requests per minute.
 
 ## Request URL
 

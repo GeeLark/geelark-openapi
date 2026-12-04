@@ -67,7 +67,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

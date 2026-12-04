@@ -1,6 +1,6 @@
 ## API Description
 
-API: Renew plan.
+renew plan
 
 ## Request URL
 

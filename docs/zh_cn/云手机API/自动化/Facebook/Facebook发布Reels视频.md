@@ -28,6 +28,7 @@
 | description | 是 |string|文案，最多500字 |
 | video | 是 |string|视频，上传视频请参考 [上传临时文件到GeeLark](https://open.geelark.cn/api/upload-getUrl)  |
 | page | 否 |string|页面|
+| needShareLink | 否 | bool | 是否需要获取分享链接，默认false |
 
 ## 请求示例
 

@@ -31,6 +31,8 @@
 | sameStyleVoice | 是 |integer|同款音量，0-100，不传同款URL时传0即可 |
 | originalVoice | 是 |integer|原生音量，0-100，不传同款URL时传0即可 |
 | isDisclosureMandatory | 否 | bool | 是否强制公开，默认为false |
+| coverFirstFrame | 否 | bool | 封面首帧，默认为false  |
+| needShareLink | 否 | bool | 是否需要获取分享链接，默认false |
 
 ## 请求示例
 

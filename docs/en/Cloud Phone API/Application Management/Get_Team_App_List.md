@@ -1,100 +1,102 @@
+\[TOC\]
 ## API Description
 
-Get Team Application List
+Get the team app list
 
 ## Request URL
 
-
 - `https://openapi.geelark.com/open/v1/app/teamApp/list`
 
-
 ## Request Method
-
 
 - POST
 
 
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
-
-| Parameter Name | Required | Type | Description | Example |
+| Parameter | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| page | Yes | Integer | Page number, minimum is 1 | 1|
-| pageSize | Yes | Integer | Number of records per page, minimum is 1, maximum is 200 | 10|
-
+| page | Yes | integer | Page number. The minimum value is 1 | 1 |
+| pageSize | Yes | integer | Number of records per page. The minimum value is 1 and the maximum value is 200 | 10 |
 
 ## Request Example
 
-
 ```json
 {
- "page" : 1,
- "pageSize" : 5
+  "page": 1,
+  "pageSize": 5
 }
 ```
-
 
 ## Response Example
 
-
 ```json
 {
-	"traceId":"97CBBCCB8DAFC8D1BDEFB943945BFC95",
-	"code":0,
-	"msg":"success",
-	"data":{
-		"total":4,
-		"page":1,
-		"pageSize":1,
-		"items":[
-			{
-				"id":"497652752864775437",
-				"appName":"TikTok",
-				"appIcon":"https://material.geelark.cn/app/icon/20251026/kVAQ8OuTNF.png",
-				"versionId":"1793552962123993090",
-				"versionCode":410903,
-				"versionName":"41.9.3",
-				"status":0,
-				"isUpload":false,
-				"uploadStatus":0,
-				"appAuth":0,
-				"appRoot":0,
-				"envGroups":[]
-			}
-		]
-	}
+  "traceId": "97CBBCCB8DAFC8D1BDEFB943945BFC95",
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "total": 4,
+    "page": 1,
+    "pageSize": 1,
+    "items": [
+      {
+        "id": "497652752864775437",
+        "appName": "TikTok",
+        "appIcon": "https://material.geelark.com/app/icon/20251026/kVAQ8OuTNF.png",
+        "versionId": "1793552962123993090",
+        "versionCode": 410903,
+        "versionName": "41.9.3",
+        "status": 0,
+        "isUpload": false,
+        "uploadStatus": 0,
+        "appAuth": 0,
+        "appRoot": 0,
+        "hideApp": false,
+        "envGroups": []
+      }
+    ]
+  }
 }
 ```
 
+## Response Body Description
 
-## Response Data Description
-
-
-| Parameter Name | Type | Description |
-| ----------- | -----------|----------- |
-| total | integer | Total number |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| total | integer | Total number of records |
 | page | integer | Page number |
-| pageSize | integer | Page size |
-| items | array[AppTeamAppListItem] | Data array |
+| pageSize | integer | Number of records per page |
+| items | array[AppTeamAppListItem] | App data array |
 
-### Application Information AppTeamAppListItem
+### App Information AppTeamAppListItem
 
-| Parameter Name | Type | Description |
-| ----------- | -----------|----------- |
-| id | string | Team application ID |
-| appName | string | Application name |
-| appIcon | string | Application icon |
+| Parameter | Type | Description |
+| --- | --- | --- |
+| id | string | Team app ID |
+| appName | string | App name |
+| appIcon | string | App icon |
 | versionId | string | Version ID |
-| versionCode | integer | Version number |
+| versionCode | integer | Version code |
 | versionName | string | Version name |
-| status | integer | Whether to install automatically, 0 for no, 1 for yes |
-| isUpload | bool | Application being uploaded |
-| uploadStatus | integer | Upload status, 0 for uploading, 1 for successful upload, 2 for failed upload, 3 for failed review |
-| appAuth | integer | App authorization, 0 for off authorization, 1 for on authorization |
-| appRoot | integer | App root, 0 for off, 1 for on |
-| envGroups | array[string] | Allowed environment group IDs, empty represents all environment groups, 0 represents no group |
+| status | integer | Whether to install the app automatically. 0: No, 1: Yes |
+| isUpload | bool | Whether the app was uploaded by the user |
+| uploadStatus | integer | Upload status. 0: Uploading, 1: Upload successful, 2: Upload failed, 3: Review rejected |
+| appAuth | integer | App authorization. 0: Disabled, 1: Enabled |
+| appRoot | integer | App root permission. 0: Disabled, 1: Enabled |
+| hideApp | bool | Whether the app is hidden. false: Not hidden, true: Hidden |
+| envGroups | array[string] | IDs of the profile groups where the app can be installed. An empty array means all profile groups, and 0 means ungrouped profiles |
 
 ## Error Codes
 
-
-Please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+See [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md)

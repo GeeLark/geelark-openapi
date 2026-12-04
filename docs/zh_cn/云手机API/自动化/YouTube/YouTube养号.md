@@ -26,7 +26,7 @@
 | scheduleAt | 是 |integer| 计划时间（时间戳）|
 | id | 是 |string|云手机id |
 | browseVideoNum | 是 |integer|预计浏览视频条数，最小值1，最大100 |
-| keyword | 是 |[]string|关键词，最多10个，每个评论最多150字 |
+| keyword | 否 |[]string|关键词，最多10个，每个评论最多150字 |
 
 ## 请求示例
 ```json
@@ -35,7 +35,6 @@
  "remark":"test remark",
  "scheduleAt": 1741846843,
  "id":"557536075321468390",
- "postAddress":"https://abc.com",
  "browseVideoNum": 10,
  "keyword": ["k1", "k2"]
 }

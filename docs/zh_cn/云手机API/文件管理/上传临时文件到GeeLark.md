@@ -51,7 +51,7 @@
  "code": 0,
  "msg": "success",
  "data": {
- "uploadUrl": "http://42-studio-prod.oss-cn-hangzhou.aliyuncs.com/open-upload%2F497521349346987872%2F20240730%2Fe2u5amyB.mp4?Expires=1722310832&OSSAccessKeyId=LTAI5t7JzQBfi1nV3HbsKojG&Signature=HGBVqTUfXcUAthLPnO3ZYIVnAxg%3D",
+ "uploadUrl": "http://42-studio-prod.oss-cn-hangzhou.aliyuncs.com/open-upload%2F497521349346987872%2F20240730%2Fe2u5amyB.mp4?Expires=1722310832&OSSAccessKeyId=akakakakak&Signature=HGBVqTUfXcUAthLPnO3ZYIVnAxg%3D",
  "resourceUrl": "https://material-prod.geelark.cn/open-upload/497521349346987872/20240730/e2u5amyB.mp4"
  }
 }
@@ -108,5 +108,5 @@ if resp.StatusCode == http.StatusOK {
 
 ## Postman
 Ps：注意Header不能传多余的字段 ！
-![](http://doc.geelark.cn/server/index.php?s=/api/attachment/visitFile&sign=856e00cdf60895e5bd82eaafcc4a6e98)
-![](http://doc.geelark.cn/server/index.php?s=/api/attachment/visitFile&sign=1e0a8e05e4459b1f1efaa6060f58da9b)
+![](https://doc.geelark.cn/server/index.php?s=/api/attachment/visitFile&sign=856e00cdf60895e5bd82eaafcc4a6e98)
+![](https://doc.geelark.cn/server/index.php?s=/api/attachment/visitFile&sign=1e0a8e05e4459b1f1efaa6060f58da9b)

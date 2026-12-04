@@ -29,6 +29,7 @@
 | description | 否 |string|文案 |
 | images | 是 |[]string|图片，上传图片请参考 [上传临时文件到GeeLark](https://open.geelark.cn/api/upload-getUrl) |
 | community | 是 |string|社区 |
+|flair|否|string|标签，最大100个字符|
 
 ## 请求示例
 ```json

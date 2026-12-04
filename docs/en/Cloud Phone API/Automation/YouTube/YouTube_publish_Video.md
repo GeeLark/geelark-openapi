@@ -31,6 +31,8 @@ Required headers:
 | title | Yes | string | Title, up to 100 characters |
 | description | Yes | string | Description, up to 5000 characters |
 | video | Yes | string | Video,  to upload videos, please refer to [Upload Temporary Files to GeeLark](https://open.geelark.com/api/upload-getUrl)  |
+| isDisclosureMandatory | No | bool | Whether to force disclosure, defaults to false |
+|waitTimeAfterPublishing|No|integer|Waiting time after publishing, in minutes. Valid values: [0, 100]|
 
 ## Request Example
 
@@ -42,7 +44,8 @@ Required headers:
  "id":"557536075321468390",
  "title":"title",
  "description":"description",
- "video": "https://material.geelark.com/a.mp4"
+ "video": "https://material.geelark.com/a.mp4",
+ "waitTimeAfterPublishing": 5
 }
 ```
 
@@ -72,7 +75,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

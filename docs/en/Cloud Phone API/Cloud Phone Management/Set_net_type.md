@@ -14,13 +14,25 @@ Set up the cloud phone network connection mode
 - POST
 
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 
 | Parameter Name | Required | Type | Description                 |
 | ----------- | ---- | ------------- | -------------------- |
 | id          | Yes   | string        | Cloud Phone ID            |
-| netType | Yes | integer | Networking. 0-Wi-Fi, 1-Mobile. Only supported on Android 12/Android 13/Android 15 |
+| netType | Yes | integer | Networking. 0-Wi-Fi, 1-Mobile. Only supported on Android 12-16 |
+|wifiId|No|string|wifi name, limit: 16 characters|
 
 
 ## Request Example
@@ -47,7 +59,7 @@ Set up the cloud phone network connection mode
 
 ## Error Codes
 
-For error codes, please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+For error codes, please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 | Error Code | Description                        |
 | ---------- | ---------------------------------- |

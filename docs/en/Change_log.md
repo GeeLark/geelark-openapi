@@ -1,3 +1,177 @@
+### 2026.11.25
+#### Browser
+- Add TikTok video posting API
+
+#### Cloud Phone
+- Add `linkCode` (verification code link) request parameter to TikTok login API
+
+### 2026.11.24
+####  Cloud Phone
+- Add request params to Set GPS API (bearing, speed, altitude, accuracy, satellites and random GPS)
+- Add response params to Get GPS API (bearing, speed, altitude, accuracy, satellites and random GPS)
+
+#### Billing
+- Add Buy GProxy Traffic API
+- Add GProxy Info API
+
+### 2026.11.11
+####  Cloud Phone
+- Get/Set cloud phone network settings add Proxy direct-connection whitelist
+- Edit YouTube profile API add request param `profilePicture`
+- Xposed support Android 14/16
+- Instagram publish Reels video API add request param`trial`
+- Add Unhide TikTok videos API
+- Add Unhide TikTok videos Asia
+
+#### Browser
+- Transfer browsers API: added saved passwords option to`transferOption` .
+
+### 2026.11.03
+####  Cloud Phone
+- Add Account Video Data API
+
+### 2026.10.28
+#### Cloud Phone
+- Add Instagram likes and comments API.
+- Add `refreshUrl` and `autoRefresh` request parameter to Modify cloud phone information
+
+#### Browser
+- Add X(Twitter) AI random comments API
+
+### 2026.10.21
+#### Cloud Phone
+- Add `enableEnergySavingModeAfterMinutes` and `cleanupSDcardAfterDays` request parameter to Start cloud phone API
+
+### 2026.10.20
+#### Cloud Phone
+- Create new V2: support per-phone mobile type
+
+### 2026.10.14
+#### Cloud Phone
+- Add `needShareLink` request parameter to YouTube publish Short API
+- Add `waitTimeAfterPublishing` request parameter to YouTube publish Video API
+
+### 2026.10.13
+#### Cloud Phone
+- Added Get root status API.
+- Added UI Dump API.
+- Added Get UI Dump result API.
+- Added UI Dump completion callback (event type 16).
+
+### 2026.10.08
+#### Cloud Phone
+- Add `darkMode` request parameter to  Start cloud phone API
+
+### 2026.09.23
+#### Cloud Phone
+- Add the `qrcode` and `probability` request parameter to Add video/image/warmup task API
+- Added GProxy support for Create/Modify Cloud Phone
+
+#### Browser
+- Added GProxy support for Create/Modify Browser
+
+### 2026.09.17
+#### Cloud Phone
+- Add OEM Custom Domain document
+
+### 2026.09.09
+#### Cloud Phone
+- Added support for hiding apps on A14 and A16 models.
+- Add the `flair` request parameter to Publish video on Reddit API
+- Add the `flair` request parameter to Publish pictures and texts on Reddit API
+- Add the `index` request parameter to Add video/image task API
+
+### 2026.08.31
+#### Cloud Phone
+- Add live streaming-related APIs.
+
+### 2026.08.26
+#### Cloud Phone
+- For the video/image/warmup task API, add the `gameName` and `location` parameters to the Publish Video Task Parameters.
+- Add the `imageUrl` request parameter to TikTok AI Comment.
+- Add the `imageUrl` request parameter to TikTok AI Comment - Asia.
+- Add Delete TikTok comments API
+- Add Delete TikTok comments - Asia API
+
+### 2026.08.12
+#### Browser
+- Added the `extGroup` field to the browser creation API to support specifying an extension category
+- Added the `extGroup` field to the browser update API to support updating the extension category
+- Added the `extGroup` field to the browser query API response to return the extension category
+- Added an API for querying browser extension categories.
+
+#### Cloud Phone
+- Facebook Post Content API adds a new parameter `needShareLink`.
+- Hide TikTok Videos API adds a new parameter `number`.
+- Hide TikTok Videos - Asia API adds a new parameter `number`.
+- YouTube Publish Video API adds a new parameter `isDisclosureMandatory`.
+
+### 2026.08.05
+#### Cloud Phone
+- Added Restart cloud phone API.
+
+### 2026.08.04
+#### Browser
+- Added the `browserKernelVer` parameter to the Create New Browser API.
+
+### 2026.07.29
+#### Cloud Phone
+- The Create new V2 API has added a `wifiId` field to support modifying the wifi name
+- Set net type API has add a `wifiId` field to support modifying the wifi name
+- Added `twoFAKey` field in TikTok login API
+- Added an API for setting the hidden status of team apps
+- Added the `hideApp` field to the response of the team app list API
+- Added APIs for listing, creating, updating, and deleting analytics tags
+- Added the `tagIds` field to `accountsData` in the analytics account creation API, allowing tags to be assigned to each account
+- Added the `tagIds` field to the analytics account update API, supporting no change, clearing, and full replacement of tags
+
+#### Proxy Management
+- Added APIs for creating, querying, updating, and deleting proxy groups
+- Added proxy group support to the add proxy, update proxy, and query proxy APIs
+
+### 2026.07.21
+#### Cloud Phone
+- Added support for `LocalNetwork` to the `proxyInformation` field in the Create new V2 API.
+
+### 2026.07.15
+#### 云手机
+- Added the `duration` field to the Reddit AI account warmup API. 
+- Added the `username` field to the TikTok profile edit API. 
+- Added the Instagram Follow Account API. 
+- Added the Instagram AI comments API. 
+- Added the `hideSidebar` field to the OEM/White Label API.
+
+### 2026.07.09
+#### Cloud Phone
+- Added the `keywords` field to the Reddit AI Account Warming API.
+
+### 2026.07.01
+#### Cloud Phone
+- Added Edit YouTube profile API
+- Added `mobileType` parameter to the One-click new machine V2 API
+
+### 2026.06.30
+#### Cloud Phone
+- Added a new `lang` parameter to the Start cloud phone API.
+
+### 2026.06.03
+#### Cloud Phone
+- YouTube releases Short support for setting the first frame of the cover image
+- Multi-channel video distribution supports shooting the same style
+- Added API for posting tasks related to switching Instagram account status
+- Added API for posting tasks related to intelligent conversion of TikTok comments
+
+### 2026.05.22
+#### Cloud Phone
+- Added Cloud Phone Team Brand List Interface
+- New Cloud Phones Support Passing Team Brand Model Numbers
+
+### 2026.05.20
+#### Cloud Phone
+- Facebook releases Reels video update adding parameter to indicate whether to retrieve share link.
+- TikTok releases video tasks with support for random browsing parameters.
+- TikTok releases photo album tasks with support for random browsing and random background music parameters.
+
 ### 2026.05.09
 #### Billing
 - Added buy time add-on interface

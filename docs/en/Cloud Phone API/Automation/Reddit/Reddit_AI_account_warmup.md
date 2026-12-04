@@ -28,7 +28,9 @@ Required headers:
 | remark | No | string | Remarks, up to 200 characters |
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
-| keyword | No | string | Search keyword |
+| keyword | No | string | ~~Search keyword. Maximum length: 150 characters.This field will be deprecated soon.~~ |
+| keywords | No | []string | Search keyword array. Supports up to 100 keywords, with each keyword having a maximum length of 150 characters. If keywords is not empty, the keyword field is ignored. |
+|duration|Yes|integer|Duration, in minutes.Valid range: [1, 9999]|
 
 ## Request Example
 
@@ -67,7 +69,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

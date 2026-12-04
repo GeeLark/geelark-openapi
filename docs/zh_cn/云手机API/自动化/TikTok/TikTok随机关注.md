@@ -25,7 +25,7 @@
 | remark | 否 |string| 备注，最多200字 |
 | scheduleAt | 是 |integer| 计划时间（时间戳）|
 | id | 是 |string|云手机id |
-| followProbability | 是 |integer|关注概率，0-100|
+| followProbability | 否 |integer|关注概率，0-100，不传默认值为0|
 
 ## 请求示例
 ```json

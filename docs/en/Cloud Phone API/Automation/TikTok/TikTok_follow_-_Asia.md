@@ -28,7 +28,7 @@ Required headers:
 | remark | No | string | Remarks, up to 200 characters |
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
-| followProbability | Yes | integer | Pay attention to probability, 0-100|
+| followProbability | No | integer | Pay attention to probability, 0-100, default is 0|
 
 ## Request Example
 
@@ -68,7 +68,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

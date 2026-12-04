@@ -25,7 +25,7 @@
 | remark | 否 |string| 备注，最多200字 |
 | scheduleAt | 是 |integer| 计划时间（时间戳）|
 | id | 是 |string|云手机id |
-| files | 是 |[]string|文件，最多100个，请参考 使用指南-创建自动化任务的文件上传 |
+| files | 是 |[]string|文件，最多1个，请参考 使用指南-创建自动化任务的文件上传 |
 
 ## 请求示例
 ```json

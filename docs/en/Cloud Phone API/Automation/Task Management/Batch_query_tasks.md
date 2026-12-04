@@ -10,6 +10,17 @@ Query all tasks scheduled within the past 7 days.
 
 * POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 ### Query Parameters (Ignore if empty)
@@ -256,7 +267,7 @@ Query all tasks scheduled within the past 7 days.
 | 20901 | No delete button found |
 | 21001 | Top button not found |
 | 20267 | Custom error codes |
-| 29992 | Environment startup failed, please try clearing the cache. |
+| 29992 | Profile startup failed, please try clearing the cache. |
 | 29993 | System error, please restart the cloud phone and try again. |
 | 29994 | Network unstable, please try again later. |
 | 29995 | Currently unavailable; maintenance in progress |
@@ -264,6 +275,29 @@ Query all tasks scheduled within the past 7 days.
 | 29997 | Insufficient balance |
 | 29998 | The cloud phone has been deleted |
 | 29999 | Unknown error |
+|20004|Task was interrupted. Please execute it again.|
+|20009|Unknown error, please try again or contact customer service to troubleshoot|
+|20146|App version error|
+|20147|TikTok is not English|
+|20148|Video resolution exceeds 4K|
+|20268|Proxy error|
+|20280|Game name doesn't exist.|
+|20281|Game entry not found.|
+|20404|Failed to set the name and modify it is prohibited within seven days|
+|30001|No corresponding automation function found|
+|30002|The corresponding automated click function was not found|
+|30003|Failed to start application|
+|30004|Clicking on element failed|
+|30005|Failed to long press element|
+|30006|Failed to click on coordinates|
+|30007|Failed to long press coordinates|
+|30008|Failed to enter content|
+|30009|Scroll page failed|
+|30010|Upload failed|
+|30011|Waiting for element to appear failed|
+|30012|Failed to get text data|
+|30099|Forced task termination|
+|30998|Abnormal task flow format|
 
 ## Response Example
 
@@ -292,4 +326,8 @@ Query all tasks scheduled within the past 7 days.
 Error Codes
 -----------
 
-For error codes, please refer to  [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes)
+For error codes, please refer to  [Cloud Phone Error Codes](../../../Error%20Codes/Cloud_Phone_Error_Codes.md)
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Cloud_Phone_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

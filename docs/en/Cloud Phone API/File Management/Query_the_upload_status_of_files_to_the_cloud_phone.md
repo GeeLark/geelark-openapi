@@ -1,6 +1,6 @@
 ## API Description
 
-API: Query the upload status of files to the cloud phone.
+Query the upload status of files to the cloud phone.
 
 ## Request URL
 

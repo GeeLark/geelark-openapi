@@ -30,6 +30,8 @@
 | links | 否 | array[string] | 指定链接 |
 | commentProbability | 否 |integer|评论概率，0-100，默认为30|
 | searchKeywords | 否 | array[string] | 搜索关键词 |
+| likeVideo | 否 | bool | 是否点赞，默认否 |
+|imageUrl|否|string|评论图片url，最多500字，useAi为2生效|
 
 ## 请求示例
 ```json

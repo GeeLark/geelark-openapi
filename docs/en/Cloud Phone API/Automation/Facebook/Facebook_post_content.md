@@ -30,6 +30,7 @@ Required headers:
 | id | Yes | string | Cloud phone ID |
 | title | Yes | string | Title, up to 200 characters |
 | video | Yes | \[\]string | Videos, up to 10 videos, to upload videos, please refer to [Upload Temporary Files to GeeLark](https://open.geelark.com/api/upload-getUrl)|
+| needShareLink | No | bool | Whether to retrieve the sharing link, the default is false. |
 
 ## Request Example
 
@@ -70,7 +71,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

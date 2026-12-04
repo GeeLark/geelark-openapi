@@ -1,6 +1,6 @@
 ## API Description
 
-API: Buy Time add on.
+Purchase a time add-on. Ensure the account has sufficient balance before submitting the request.
 
 ## Request URL
 
@@ -24,10 +24,10 @@ Required headers:
 
 | Parameter | Required | Type | Description | Example |
 | ----------- | -------| -----------|----------- |--------- |
-|minutes|yes|integer|minutes to buy | 2000 |
+|minutes|yes|integer| Number of minutes to purchase. | 2000 |
 |promoCode|no|string|Promo Code| PromoCode |
 
-minutes options：
+Allowed minutes values:
 2000 / 5000 / 10000 / 20000 / 50000 / 100000 / 200000 / 500000 / 1000000 / 2000000 / 5000000 / 10000000
 
 ## Request Example

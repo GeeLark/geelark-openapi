@@ -19,6 +19,17 @@
 
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description |
@@ -31,27 +42,30 @@
 | proxyConfig | No | Proxy | New cloud phone proxy config |
 |proxyQueryChannel|No|integer|Proxy detection channel, takes effect when using proxyConfig, 1-ip-api, 2-IP2Location, default is 2|
 | proxyId | No | string | Proxy Id |
-|chargeMode|No|integer|Billing mode, 0-on-demand, 1-monthly, default is on-demand|0|
+|chargeMode|No|integer|Billing mode, 0-on-demand, 1-monthly, default is on-demand|
 | phoneNumber | No | string | custom phone number |
 
-### proxyConfig Static Proxy Parameters
+### Proxy 
+#### 1.Static Proxy Parameters
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| typeId | Yes | integer | Proxy type ID | 1 |
+| typeId | Yes | integer | Proxy type ID, Please refer to the typeId list| 1 |
 | server | Yes | string | Proxy server hostname | server.com |
 | port | Yes | integer | Proxy server port | 1234 |
 | username | Yes | string | Proxy server username | user |
 | password | Yes | string | Proxy server password | password |
+|refreshUrl|No|string|Proxy refresh url|http://someaddr|
+|autoRefresh|No|integer|auto refresh|0 = disabled (default when omitted); 1 = refresh every hour; 2 = refresh daily|
 
-### proxyConfig Dynamic Proxy Parameters
+#### 2.Dynamic Proxy Parameters
 
 Dynamic proxy settings can be configured on the client side first, and then by setting useProxyCfg to true, you can use the already configured information without needing to provide the host, port, and other details again.
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
 | useProxyCfg | Yes | bool | Whether to use the already configured proxy | true |
-| typeId | Yes | integer | Proxy type ID | 20 |
+| typeId | Yes | integer | Proxy type ID, Please refer to the typeId list | 20 |
 | protocol | No | integer | Proxy protocol type: 1 for SOCKS5, 2 for HTTP. | 1 |
 | server | No | string | Proxy server hostname | server.com |
 | port | No | integer | Proxy server port | 1234 |
@@ -60,6 +74,8 @@ Dynamic proxy settings can be configured on the client side first, and then by s
 | country | No | string | country, Please refer to [the list of dynamic proxy country codes for possible values.](https://singapore-upgrade.geelark.com/apiResource/proxy-country.txt) | us |
 | region | No | string | region, Please refer to the corresponding proxy: [Country Codes](https://singapore-upgrade.geelark.com/apiResource/proxies-country-codes.txt) | Please fill it out based on the proxy you’re using |
 | city | No | string | city, Please refer to the corresponding proxy: [Country Codes](https://singapore-upgrade.geelark.com/apiResource/proxies-country-codes.txt) | Please fill it out based on the proxy you’re using |
+|sessionType|No|integer|GProxy Session Type:  1  Sticky 2 Rotating, Default 1|1|
+|filterMode|No|integer|GProxy FilterMode:  0 MaxPoolSize 1 Quality  2 QualitySpeed 3 Speed, Default|1|
 
 
 ### typeId List
@@ -68,6 +84,7 @@ Dynamic proxy settings can be configured on the client side first, and then by s
 * `1` : socks5
 * `2` : http
 * `3` : https
+* `-1`: Use no proxy. Make sure the client network extension is enabled.
 
 ### 2. Dynamic Proxy List
 
@@ -79,6 +96,7 @@ Dynamic proxy settings can be configured on the client side first, and then by s
 - `26` RolaIP
 - `27` NodeMaven
 - `29` KookeeyMobile
+- `30` GProxy Residential Proxies
 
 ## Request Example
 
@@ -148,7 +166,7 @@ If some tags in the tag list do not exist, there will be `failDetails` data; if 
 
 ## Error Codes
 
-Below are the specific error codes for this interface. For other error codes, please refer to the [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Below are the specific error codes for this interface. For other error codes, please refer to the [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 | Error Code | Description |
 | ---------- | ---------------------------------- |

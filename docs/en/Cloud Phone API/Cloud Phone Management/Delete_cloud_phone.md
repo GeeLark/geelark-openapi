@@ -1,6 +1,6 @@
 ## API Description
 
-API: Delete cloud phone.
+Batch Delete Cloud Phones
 
 ## Request URL
 

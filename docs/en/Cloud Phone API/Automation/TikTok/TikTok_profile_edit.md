@@ -32,6 +32,7 @@ Required headers:
 | nickName | No | string | Nickname, up to 30 characters |
 | bio | No | string | Bio, up to 160 characters |
 | site | No | string | Website, please provide a URL starting with http/https |
+|username| No | string |username|
 
 ## Request Example
 
@@ -44,7 +45,8 @@ Required headers:
  "avatar":"https://singapore-upgrade.geelark.com/a.jpg",
  "nickName": "test",
  "bio":"test",
- "site":"https://www.abc.com" 
+ "site":"https://www.abc.com",
+ "username": "user"
 }
 ```
 
@@ -74,7 +76,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

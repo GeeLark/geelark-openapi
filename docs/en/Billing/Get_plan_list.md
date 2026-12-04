@@ -62,13 +62,13 @@ _See parameter table._
 
 | Parameter | Type | Description |
 | ----------- | -----------|----------- |
-| id | string   | profiles id |
-| price  |  float   | price for one month of the profiles |
-| level | integer   |profiles level 0Base 1Pro |
-| envNum | integer   |profiles max environment number |
-| freeTime | integer   |profiles free use minute |
-| openEnvNumOneDay | integer   | environment open max number in one day |
-| createEnvNumOneDay | integer   | create new environment  max number in one day |
+| id | string   | Plan ID |
+| price  |  float   | Monthly plan price |
+| level | integer   | Plan tier: 0 = Base; 1 = Pro |
+| envNum | integer   | Number of profiles included |
+| freeTime | integer   | Bonus minutes included |
+| openEnvNumOneDay | integer   | Maximum daily profile launches |
+| createEnvNumOneDay | integer   | Maximum daily profile creates |
 
 ## Error Codes
 

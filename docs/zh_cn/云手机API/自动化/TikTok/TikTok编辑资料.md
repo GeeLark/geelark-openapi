@@ -29,6 +29,7 @@
 |nickName|否|string|昵称，最多30字|
 |bio|否|string|简介，最多160字|
 |site|否|string|网站，请输入http/https开头的url链接|
+|username| 否 | string |用户名|
 
 ## 请求示例
 ```json
@@ -40,7 +41,8 @@
  "avatar":"https://singapore-upgrade.geelark.cn/a.jpg",
  "nickName": "test",
  "bio":"test",
- "site":"https://www.abc.com" 
+ "site":"https://www.abc.com",
+ "username": "user"
 }
 ```
 

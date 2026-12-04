@@ -1,6 +1,6 @@
 ## API Description
 
-API: Get ADB information.
+Retrieve ADB Information
 
 ## Request URL
 

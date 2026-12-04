@@ -5,10 +5,10 @@ User-defined callback interface authentication is consistent with the authentica
 
 - The request method should be set to `POST`.
 - Properly receive `request header information`.
-- Only one of the token verification and key verification needs to be handled.
+- Only one of the token authentication and key authentication needs to be handled.
 - Set `Content-Type` to `application/json`.
 
-#### Required Request Headers for Key Verification
+#### Required Request Headers for Key authentication
 
 - `appId` Team AppId
 - `traceId` Unique request ID
@@ -16,18 +16,18 @@ User-defined callback interface authentication is consistent with the authentica
 - `nonce` Random number
 - `sign` Signature result
 
-#### Key Verification Parameter Generation Method
+#### Key authentication Parameter Generation Method
 
 - `traceId` Use `Version 4 UUID`
 - `nonce` Use the first 6 characters of `traceId`
 - `sign` Concatenate the string `Team AppId` + `traceId` + `ts` + `nonce` + `Team AppKey`, and use the `SHA256` hexadecimal uppercase digest of the string
 
-#### Token Verification
+#### Token authentication
 
 When making a request, the following request headers will be carried
 
 - `traceId` Unique request ID
-- `Authorization` Set to `Bearer: <The token value obtained from the GeeLark client>`
+- `Authorization` Set to `Bearer <The token value obtained from the GeeLark client>`
 
 ### Cloud Phone Start Callback Received Parameters
 
@@ -270,5 +270,27 @@ When making a request, the following request headers will be carried
 	"appVersionId": "1793552962140770305",
 	"id": "528715748189168352",
 	"result": 1
+}
+```
+
+### Cloud Phone UI Dump Callback
+
+| Parameter Name | Description |
+| --- | --- |
+| type | The type of UI Dump callback is 16 |
+| id | Cloud phone id |
+| TaskId | Task id |
+| result | Execution result, true for success, false for failure |
+| downloadLink | UI layout xml file download link |
+
+#### Cloud Phone UI Dump Callback Example
+
+```json
+{
+    "type": 16,
+    "id": "528715748189668352",
+    "TaskId": "1850726441252569088",
+    "result": true,
+    "downloadLink": "https://test.com/test.xml"
 }
 ```

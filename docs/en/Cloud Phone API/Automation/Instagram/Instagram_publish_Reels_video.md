@@ -28,13 +28,16 @@ Required headers:
 | remark | No | string | Remarks, up to 200 characters |
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
-| description | Yes | string | Caption, up to 2200 characters |
+| description | No | string | Caption, up to 2200 characters |
 | video | Yes | \[\]string | Videos, up to 10, to upload videos, please refer to [Upload Temporary Files to GeeLark](https://open.geelark.com/api/upload-getUrl)|
 | sameStyleUrl | No | string | Same URL |
 | sameStyleVoice | No | integer | Same volume, range 0-100 |
 | originalVoice | No | integer | Original volume, range 0-100 |
 | aiTag | No | bool | AI tag, defaults to false. |
 | needShareLink | No | bool | Whether to retrieve the sharing link, the default is false. |
+| cover | No | array[string] | Cover |
+|trial|No|bool|If not specified, the default value is false. When set to true：In feed and Reels, your reel will only be
+shown to non-followers at first and won't appear on your profile.|
 
 ## Request Example
 
@@ -75,7 +78,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

@@ -1,6 +1,6 @@
 ## API Description
 
-Used to check the startup status of a specified browser. You need to specify the environment ID.
+Used to check the startup status of a specified browser. You need to specify the profile ID.
 
 ## Request URL
 
@@ -9,6 +9,17 @@ Used to check the startup status of a specified browser. You need to specify the
 ## Request Method
 
 - POST
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request Parameters
 

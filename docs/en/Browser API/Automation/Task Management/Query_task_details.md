@@ -10,6 +10,17 @@ Get Browser Task Details
 
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description | Example |
@@ -30,11 +41,11 @@ Get Browser Task Details
 | Parameter Name | Type | Description |
 | ----------- | -----------|----------- |
 |id|string|Task ID|
-|eid|string|Environment ID|
+|eid|string|Profile ID|
 |name|string|Task Name|
 |remark|string|Task Remark|
-|serialName|string|Environment Name|
-|status|integer|Task Status, 1-Waiting for Execution 2-Executing 3-Task Completed 4-Task Failed 7-Task Cancellation |
+|serialName|string|Profile Name|
+|status|integer|Task Status, 1-Waiting for Execution 2-Executing 3-Task Completed 4-Task Failed 7-Canceled |
 |startAt|integer|Start time, timestamp in seconds|
 |finishAt|integer|End time, timestamp in seconds|
 |cost|integer|Time elapsed in seconds|
@@ -75,3 +86,13 @@ Get Browser Task Details
 	}
 }
 ```
+
+## Related APIs
+
+- [Query task](Query_task.md)
+- [Task detail](Query_task_details.md)
+- [Cancel task](Cancel_task.md)
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

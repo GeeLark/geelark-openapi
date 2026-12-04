@@ -1,8 +1,7 @@
 ## Interface Description
 
 
-Query the created environment information, including agent information, agent ID, etc.
-
+Query information about created profiles, including proxy information, proxy ID, extension categories, and more.
 
 
 ## Request URL
@@ -10,6 +9,17 @@ Query the created environment information, including agent information, agent ID
 
 - `http://localhost:40185/api/v1/browser/list`
 
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request method
 
@@ -27,8 +37,8 @@ Query the created environment information, including agent information, agent ID
 | --- | --- | --- | --- | --- |
 | page | No | integer | Page number, minimum is 1, defaults to 1 if left blank | 1 |
 | pageSize | No | integer | Number of records per page, minimum is 1, maximum is 100, defaults to 10 if left blank | 10 |
-| ids | No | array[string] | Environment IDs, maximum is 100. Pagination parameters are used only if left blank | ["5213214343124321"] |
-| serialName | No | string | Environment name | myEnv |
+| ids | No | array[string] | Profile IDs, maximum is 100. Pagination parameters are used only if left blank | ["5213214343124321"] |
+| serialName | No | string | Profile name | myEnv |
 | remark | No | string | Remark | myRemark |
 | groupName | No | string | Group name | myGroup |
 | tags | No | array[string] | Array of tag names | ["myTag"] |
@@ -71,6 +81,7 @@ Query the created environment information, including agent information, agent ID
                     "name":"myGroup",
                     "remark":"myRemark"
                 },
+				"extGroup": "497548067550006541",
                 "remark":"myRemark",
                 "tags":[
                     {
@@ -191,12 +202,13 @@ Query the created environment information, including agent information, agent ID
 
 | Parameter Name | Type | Description |
 | --- | --- | --- |
-| id | string | Environment id |
-| serialName | string | Environment name |
-| serialNo | string | Environment number |
-| group | EnvGroup | Environment group |
+| id | string | Profile id |
+| serialName | string |  name |
+| serialNo | string | Profile number |
+| group | EnvGroup | Profile group |
+| extGroup | No | string | Extension category ID. If omitted or passed as an empty string, the team extensions will be used. |
 | remark | string | Remark |
-| tags | array[EnvTag] | Environment tags |
+| tags | array[EnvTag] | Profile tags |
 | proxy | EnvPhoneListProxy | Proxy information |
 | accountInfo | BrowserApiSearchSimpleAccount | Account information |
 | simulateInfo | BrowserApiSearchSimpleSimulate | Simulation information |
@@ -207,9 +219,9 @@ Query the created environment information, including agent information, agent ID
 
 | Parameter Name | Type | Description |
 | --- | --- | --- |
-| id | string | Environment group id |
-| name | string | Environment group name |
-| remark | string | Environment group remark |
+| id | string | Profile group id |
+| name | string | Profile group name |
+| remark | string | Profile group remark |
 
 
 ### Environmental Label EnvTag
@@ -312,4 +324,8 @@ Query the created environment information, including agent information, agent ID
 
 
 
-Please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Please refer to [Browser Error Codes](../../Error%20Codes/Browser_Error_Codes.md).
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

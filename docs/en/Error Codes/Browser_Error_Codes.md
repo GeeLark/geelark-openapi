@@ -20,6 +20,7 @@ Global Error Codes
 | 40013 | User does not exist |
 | 40014 | Hourly API request limit exceeded. Access is locked for 2 hours |
 | 40015 | Permission denied |
+| 40018 | Your account is banned, please contact to the service|
 | 50000 | Internal server error |
 | 90000 | Invalid argument. |
 | 90001 | User not logged in. |
@@ -32,14 +33,14 @@ Global Error Codes
 
 * * *
 
-Environment Error Codes
+Profile Error Codes
 -----------------------
 
 | Code | Message |
 | --- | --- |
-| 43022 | Cannot transfer the environment to yourself |
-| 43023 | Environment name is required |
-| 43028 | Sub-user environment group limit exceeded |
+| 43022 | Cannot transfer the profile to yourself |
+| 43023 | Profile name is required |
+| 43028 | Sub-user profile group limit exceeded |
 
 * * *
 
@@ -70,15 +71,15 @@ Group Error Codes
 
 * * *
 
-Create Environment Error Codes
+Create Profile Error Codes
 ------------------------------
 
 | Code | Message |
 | --- | --- |
 | 44001 | Restricted by Pro plan |
-| 44002 | Environment count has reached the plan limit |
-| 44003 | User environment count limit exceeded |
-| 44004 | Daily environment creation limit exceeded |
+| 44002 | Profile count has reached the plan limit |
+| 44003 | User profile count limit exceeded |
+| 44004 | Daily profile creation limit exceeded |
 | 44005 | Group is required |
 
 * * *
@@ -88,7 +89,7 @@ Proxy Error Codes
 
 | Code | Message |
 | --- | --- |
-| 43001 | Cannot delete proxy with associated environments |
+| 43001 | Cannot delete proxy with associated profiles |
 | 45001 | Proxy not found |
 | 45002 | Proxy is unavailable |
 | 45003 | Proxy is not supported (proxy server IP or exit IP is located in Mainland China) |
@@ -106,8 +107,8 @@ Plan Error Codes
 | Code | Message |
 | --- | --- |
 | 46001 | Plan has expired |
-| 46002 | Team environment count exceeds plan limit |
-| 46003 | Environment count exceeds plan limit |
+| 46002 | Team profile count exceeds plan limit |
+| 46003 | Profile count exceeds plan limit |
 
 * * *
 

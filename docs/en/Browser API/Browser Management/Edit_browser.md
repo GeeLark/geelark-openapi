@@ -1,7 +1,7 @@
 ## Interface Description
 
 
-Modify environment information, support updating account passwords and cookies, proxy information, fingerprint information, etc.
+Update profile information, including account credentials and cookies, proxy information, fingerprint settings, extension categories, and more.
 
 
 
@@ -10,6 +10,17 @@ Modify environment information, support updating account passwords and cookies, 
 
 - `http://localhost:40185/api/v1/browser/update`
 
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request method
 
@@ -25,11 +36,12 @@ Modify environment information, support updating account passwords and cookies, 
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| id | Yes | string | Environment id | 497548067550006541 |
-| serialName | No | string | Environment name. If left blank, no change. Maximum 100 characters. | myBrowser |
-| groupId | No | string | Environment group id. If omitted, no change. If left blank, the environment is marked as ungrouped. | 497548067550006541 |
-| tagIds | No | array[string] | Environment tag ids. If omitted, no change. If left blank, the environment is marked as untagless. | ["497548067550006541"] |
-| remark | No | string | Environment remark. Maximum 1500 characters. If left blank, no change. | myRemark |
+| id | Yes | string | Profile id | 497548067550006541 |
+| serialName | No | string | Profile name. If left blank, no change. Maximum 100 characters. | myBrowser |
+| groupId | No | string | Profile group id. If omitted, no change. If left blank, the Profile is marked as ungrouped. | 497548067550006541 |
+| extGroup | No | string | Extension category ID. If omitted or passed as an empty string, the team extensions will be used.please refer to [Get Browser Extension Category List](https://open.geelark.com/api/browser-extgroup-list)   | 497548067550006541 |
+| tagIds | No | array[string] | Profile tag ids. If omitted, no change. If left blank, the profile is marked as untagless. | ["497548067550006541"] |
+| remark | No | string | Profile remark. Maximum 1500 characters. If left blank, no change. | myRemark |
 | cookie | No | string | Cookie. Supports JSON and Netscape formats. | [{"domain":".example.com","expires":"2025-12-31T23:59:59Z","httpOnly":true,"name":"SESSION_ID","path":"/","sameSite":"Lax","secure":true,"value":"a1b2c3d4e5f67890abcdef1234567890"}] |
 | accountPlatform | No | string | Account platform. Will not be changed if not passed. Only supports https://www.tiktok.com/, https://www.facebook.com/ | https://www.tiktok.com/ |
 | accountUsername | No | string | Account username. Valid only when accountPlatform is valid. | myUser |
@@ -109,6 +121,8 @@ Modify environment information, support updating account passwords and cookies, 
 | city | no | string | Dynamic proxy city | mobile |
 | useProxyCfg | no | bool | Whether to use the configured dynamic proxy. | true |
 | protocol | no | integer | Dynamic proxy protocol. 1 represents socks5, 2 represents http. | 1 |
+|sessionType|no|integer|GProxy Session Type:  1  Sticky 2 Rotating, Default 1|1|
+|filterMode|no|integer|GProxy FilterMode:  0 MaxPoolSize 1 Quality  2 QualitySpeed 3 Speed, Default|1|
 
 
 ### Proxy type id
@@ -122,6 +136,7 @@ Modify environment information, support updating account passwords and cookies, 
 - `21` IPHTML Proxy
 - `22` kookeey Proxy
 - `23` Lumatuo Proxy
+- `30` GProxy Residential Proxies
 
 
 
@@ -132,6 +147,7 @@ Modify environment information, support updating account passwords and cookies, 
 ```json
 {
     "id":"497548067550006541",
+	"extGroup": "497548067550006541",
     "simulateConfig":{
         "timeZone": {
             "switcher": 2,
@@ -213,7 +229,7 @@ Modify environment information, support updating account passwords and cookies, 
 
 
 
-Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](../../Error%20Codes/Browser_Error_Codes.md).
 
 
 
@@ -222,4 +238,8 @@ Below are specific error codes for this interface. For other error codes, please
 | 45006 | Proxy information error |
 | 45003 | Proxy not allowed |
 | 45004 | Proxy verification failed |
-| 43028 | The sub-user does not have permissions for this environment group |
+| 43028 | The sub-user does not have permissions for this profile group |
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

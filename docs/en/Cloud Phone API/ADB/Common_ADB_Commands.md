@@ -33,7 +33,7 @@ adb shell getprop ro.serialno
 
 ```
 
-### Get cloud phone environment ID
+### Get cloud phone profile ID
 ```shell
 adb shell getprop ro.gl.serialno
 ```

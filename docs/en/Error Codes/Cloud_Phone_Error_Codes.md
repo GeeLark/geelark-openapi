@@ -20,6 +20,7 @@ Global
 40015 Insufficient permissions
 40016 The IP address is not within the whitelist
 40017 Too many requests, please try again later
+40018 Your account is banned, please contact to the service
 50000 Internal server error
 ```
 
@@ -33,7 +34,6 @@ Cloud Phone
 43004 Cloud phone has expired
 43005 Cloud phone is executing a task; delete/refresh operations are not allowed
 43006 Cloud phone is under remote control; delete/refresh operations are not allowed
-43009 Cloud phone has already been opened; delete/refresh operations are not allowed
 43010 Cloud phone is starting; delete/refresh operations are not allowed
 43021 Cloud phone is in use; delete/refresh operations are not allowed
 43008 Daily cloud phone open limit reached (UTC timezone)
@@ -49,7 +49,7 @@ Cloud Phone
 43020 Cloud phone backup data exception
 43022 Cannot transfer profile to yourself
 43023 Profile name is empty
-43024 Brand and model do not match
+43024 Brand and model unavailable/discontinued
 43025 Language not supported
 43026 System not supported
 43027 Browser does not support transfer
@@ -59,6 +59,7 @@ Cloud Phone
 43037 Accessibility hiding is not supported
 43038 The device model has been deleted
 43039 Currently unavailable; maintenance in progress
+43040 Team brand model not exist
 49001 ADB is not enabled
 49002 Device model does not support ADB
 50001 Device model does not support shell
@@ -403,7 +404,7 @@ Task failure error code
 20901 No delete button found
 21001 Top button not found
 20267 Custom error codes
-29992 Environment startup failed, please try clearing the cache.
+29992 Profile startup failed, please try clearing the cache.
 29993 System error, please restart the cloud phone and try again.
 29994 Network unstable, please try again later.
 29995 Currently unavailable; maintenance in progress

@@ -1,6 +1,6 @@
 ## API Description
 
-Create an automation task: Multichannel video distribution. Returns `taskId` in `data`.
+* TikTok/Instagram Reels/YouTube Shorts Video Distribution
 
 ## Request URL
 
@@ -28,8 +28,16 @@ Required headers:
 | remark | No | string | Remarks, up to 200 characters |
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
-| title | Yes | string | Title, up to 100 characters |
+| title | No | string | Title, maximum 100 characters, required when filling in all fields at once |
+| tiktokTitle | No | string | TikTok title, maximum 4000 characters, required when filling in separately |
+| youtubeTitle | No | string | YouTube title, maximum 100 characters, required when filling in separately |
+| instagramTitle | No | string | Instagram title, maximum 2200 characters, optional when filling in separately |
 | video | Yes | \[\]string | Videos, up to 10 videos, refer to the User Guide - File Upload for creating automation tasks |
+| tiktokRecreateLink | No | string | TikTok style link |
+| youtubeRecreateLink | No | string | YouTube style link |
+| instagramRecreateLink | No | string | Instagram style link |
+| sameStyleVoice | No | integer | Same volume, range 0-100 |
+| originalVoice | No | integer | Original volume, range 0-100 |
 
 ## Request Example
 
@@ -70,7 +78,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

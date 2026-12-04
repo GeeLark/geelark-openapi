@@ -1,6 +1,6 @@
 ## API Description
 
-API: Upload files to the Library.
+Upload a file to the Library, the file is valid for 30 days. Please add it to the Library immediately after successful upload, if the file not added, it will be deleted.
 
 ## Request URL
 
@@ -42,7 +42,7 @@ Required headers:
     "code": 0,
     "msg": "success",
     "data": {
-        "uploadUrl": "http://42-studio-singapore.oss-ap-southeast-3.aliyuncs.com/open-material-upload%2F503609206784396150%2F20260309%2FVwujVZdl.jpg?Expires=1773046044&OSSAccessKeyId=LTAI5t7JzQBfi1nV3HbsKojG&Signature=TZbYGwfcad4XFiyh4mZ1gdVI%2FzI%3D",
+        "uploadUrl": "http://42-studio-singapore.oss-ap-southeast-3.aliyuncs.com/open-material-upload%2F503609206784396150%2F20260309%2FVwujVZdl.jpg?Expires=1773046044&OSSAccessKeyId=akakakakak&Signature=TZbYGwfcad4XFiyh4mZ1gdVI%2FzI%3D",
         "resourceUrl": "https://singapore-upgrade.geelark.com/open-material-upload/503609206784396150/20260309/VwujVZdl.jpg"
     }
 }

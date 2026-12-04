@@ -16,6 +16,17 @@ The interface can be called to retry the task when the task is in the following 
 
 *   POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description |
@@ -114,13 +125,13 @@ or
 
 ## Error Codes
 
-For outer response error codes, please refer to the [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+For outer response error codes, please refer to the [Cloud Phone Error Codes](../../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 ### Single Task Processing Error Codes
 
 | Error Code | Description |
 | --- | --- |
-| 40005 | Environment has been deleted |
+| 40005 | Profile has been deleted |
 | 48000 | Task retry limit reached |
 | 48001 | Task status does not allow retry |
 | 48002 | Task does not exist |

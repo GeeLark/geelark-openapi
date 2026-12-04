@@ -10,6 +10,17 @@ search material tag
 ## Request Method
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description | Example |
@@ -65,10 +76,10 @@ search material tag
 | Parameter Name | Type              | Description          |
 | ----------- | -----------|----------- |
 | id | integer | tag id |
-| name | integer |tag id  |
+| name | string |tag name  |
 | color | integer | tag color: 0 White 1 Red 2 Blue 3 Green 4 Yellow 5 Purple |
 
 
 ## Error Codes
 
-Below are specific error codes for the API. For other error codes, please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Below are specific error codes for the API. For other error codes, please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).

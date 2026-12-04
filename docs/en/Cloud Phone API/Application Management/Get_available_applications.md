@@ -10,12 +10,23 @@ Get the list of apps available for installation on the cloud phone.
 
 *   POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
 | name | No | string | Search keyword | tiktok |
-| envId | Yes | string | Cloud phone environment ID | 123456654321 |
+| envId | Yes | string | Cloud phone profile ID | 123456654321 |
 | getUploadApp | No | bool | get upload app | true |
 | page | Yes | integer | Page number, minimum is 1 | 1 |
 | pageSize | Yes | integer | Number of items per page, minimum is 1, maximum is 100 | 10 |
@@ -95,7 +106,7 @@ Get the list of apps available for installation on the cloud phone.
 
 ## Error Codes
 
-The following are specific error codes for this interface. For other error codes, please refer to the [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+The following are specific error codes for this interface. For other error codes, please refer to the [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 | Error Code | Description |
 | --- | --- |

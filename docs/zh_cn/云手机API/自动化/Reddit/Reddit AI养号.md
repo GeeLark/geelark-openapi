@@ -25,7 +25,9 @@
 | remark | 否 |string| 备注，最多200字 |
 | scheduleAt | 是 |integer| 计划时间（时间戳）|
 | id | 是 |string|云手机id |
-| keyword | 否 | string | 搜索关键词 |
+| keyword | 否 | string | ~~搜索关键词，最大支持150字符；此字段即将废弃~~ |
+| keywords | 否 | []string | 搜索关键词数组，数组元素最多支持100个，每个元素字符串长度最大支持150字符 |
+|duration|是|integer|持续时长，单位分钟,可填 [1,9999]|
 
 ## 请求示例
 ```json
@@ -33,7 +35,9 @@
  "name":"test",
  "remark":"test remark",
  "scheduleAt": 1741846843,
- "id":"557536075321468390"
+ "id":"557536075321468390",
+ "keywords": ["reddit"],
+ "duration": 10
 }
 ```
 

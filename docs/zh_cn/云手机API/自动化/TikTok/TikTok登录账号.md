@@ -27,6 +27,8 @@
 | id | 是 |string|云手机id |
 | account | 是 |string|账号，最多64字 |
 | password | 是 |string|密码，最多64字 |
+|twoFAKey|否|string|2FA密钥|
+|linkCode|否|string|验证码链接，最多999字|
 
 ## 请求示例
 

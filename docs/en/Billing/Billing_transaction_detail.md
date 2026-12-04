@@ -1,6 +1,6 @@
 ## API Description
 
-API: Billing transaction detail.
+Query billing transaction detail
 
 ## Request URL
 
@@ -24,7 +24,7 @@ Required headers:
 
 | Parameter | Required | Type | Description | Example |
 | ----------- | -------| -----------|----------- |--------- |
-| id | No | string | Specify the cloud phone ID. If not specified, will be obtained all | "612451567282427943" |
+| id | No | string | If omitted, transactions for all cloud phones are returned. | "612451567282427943" |
 | startAt | No | integer | Filter start time, second-level timestamp (currently only supports searching data within the last 3 days) | 1774593838 |
 | endAt | No | integer| Filtering end time, second-level timestamp (currently only supports searching data within the last 3 days)|1774593838|
 | limit | No | integer | The acquisition quantity limit is set to 100 by default, with a maximum of 1000 |1 |

@@ -10,6 +10,17 @@ Retrieve the list of cloud phones.
 
 * POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 ### Pagination Parameters
@@ -28,7 +39,7 @@ Retrieve the list of cloud phones.
 | remark | No | string | Cloud phone remark | test |
 | groupName | No | string | Cloud phone group name | test group |
 | tags | No | array\[string\] | List of cloud phone tag names | See example |
-| chargeMode | No | integer | charge mode | 0 pay per minute, 1 monthly subscription; If this field is left empty, all charge mode will be queried. | 
+| chargeMode | No | integer | Charging method | 0 pay per minute, 1 monthly subscription; If this field is left empty, cloud phones with all charging modes are returned.| 
 | openStatus        |  no     |   integer  | Power state  | 0 Close；1 On |
 | proxyIds        |  no     |  array[string]   | List of proxy IDs. The maximum array length is 10. |  ["5213214343124321"]  |
 | serialNos        |  no     |  array[string]   | List of cloud phone serial number. The maximum array length is 100. |  ["238"]  |
@@ -78,6 +89,7 @@ Retrieve the list of cloud phones.
 | monthlyExpire | integer | Monthly subscription expiration time, timestamp in seconds |
 | rpaStatus | integer | Whether RPA is running: 1 = running, 0 = not running |
 |createTime|integer|Cloud phone creation time, second-level timestamp|
+| systemVer  | string    | system version |
 
 ### group Group Information <Group>
 
@@ -181,4 +193,4 @@ Retrieve the list of cloud phones.
 
 ## Error Codes
 
-Error codes can be found in the [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Error codes can be found in the [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).

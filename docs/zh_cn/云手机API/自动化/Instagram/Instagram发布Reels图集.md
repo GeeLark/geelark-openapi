@@ -25,7 +25,7 @@
 | remark | 否 |string| 备注，最多200字 |
 | scheduleAt | 是 |integer| 计划时间（时间戳）|
 | id | 是 |string|云手机id |
-| description | 是 |string|文案，最多2200字 |
+| description | 否 |string|文案，最多2200字 |
 | image | 是 |[]string|图片，最多10个图片，上传图片请参考 [上传临时文件到GeeLark](https://open.geelark.cn/api/upload-getUrl)  |
 | sameStyleUrl | 否 | string | 同款URL |
 | aiTag | 否 | bool | AI标签，默认为false |

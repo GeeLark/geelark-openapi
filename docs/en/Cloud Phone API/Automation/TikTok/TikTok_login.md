@@ -30,6 +30,8 @@ Required headers:
 | id | Yes | string | Cloud phone ID |
 | account | Yes | string | Account, up to 64 characters |
 | password | Yes | string | Password, up to 64 characters |
+|twoFAKey|No|string|2FA Key|
+|linkCode|No|string|Verification code link, up to 999 characters|
 
 ## Request Example
 
@@ -70,7 +72,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

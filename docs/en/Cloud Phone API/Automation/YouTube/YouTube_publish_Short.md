@@ -34,6 +34,8 @@ Required headers:
 | sameStyleVoice | Yes | integer | Same style volume, 0-100. If you do not want to send the same URL, just send 0 |
 | originalVoice | Yes | integer | Original voice volume, 0-100. If you do not want to send the same URL, just send 0 |
 | isDisclosureMandatory | No | bool | Whether to force disclosure, defaults to false |
+| coverFirstFrame | No | bool | The first frame of the cover is false by default. |
+| needShareLink | No | bool | Whether to retrieve the sharing link, the default is false. |
 
 ## Request Example
 
@@ -77,7 +79,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

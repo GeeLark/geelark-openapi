@@ -33,6 +33,8 @@ Required headers:
 | links | No | array[string] | Specified link |
 | commentProbability | No | integer | Comment probability, 0-100, default is 30 |
 | searchKeywords |  No | array[string] | Search keywords |
+| likeVideo | No | bool | Whether to like, default is no |
+| imageUrl | No | string | Comment image url, maximum 500 characters. Takes effect when useAi is 2 |
 
 ## Request Example
 
@@ -73,7 +75,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

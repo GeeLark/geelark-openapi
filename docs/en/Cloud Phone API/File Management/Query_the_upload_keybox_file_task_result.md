@@ -1,6 +1,6 @@
 ## API Description
 
-API: Query the upload keybox file task result.
+After calling the upload Keybox file interface, get the execution result through the returned taskId
 
 ## Request URL
 

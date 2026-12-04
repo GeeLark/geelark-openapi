@@ -12,25 +12,37 @@
 
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
 | mobileType | Yes | string | Cloud phone type, can be set</br>Android 9</br>Android 10</br>Android 11</br> Android 12</br> Android 13</br> Android 14</br> Android 15</br>Android 16 | Android 10 |
 |chargeMode|No|integer|Billing mode, 0-on-demand, 1-monthly, default is on-demand|0|
-|region|No|string|Specify the computer room where the cloud phone is located. Optional parameters: cn(China), sgp(Singapore), us(United States, only Android 15 is supported)| cn|
-|data|Yes|array[EnvRowApi]|Environment parameter array, up to 100|Reference Request Example|
+|region|No|string|Specify the cloud phone server location. Optional parameters: cn(China), sgp(Singapore), us(United States)| cn|
+|data|Yes|array[EnvRowApi]|Profile parameter array, up to 100|Reference Request Example|
 
-### Environment parameter <EnvRowApi>
+### Profile parameter <EnvRowApi>
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
+| mobileType | Yes | string | Cloud phone type, can be set</br>Android 9</br>Android 10</br>Android 11</br> Android 12</br> Android 13</br> Android 14</br> Android 15</br>Android 16</br>Optional. Falls back to the mobileType above if not specified. | Android 10 |
 |profileName|Yes|string|Cloud Phone Name|myPhone|
-|proxyInformation|No|string|Proxy information, supports http, https, socks5 types|socks5://AD00xx004:3000xxx0002@100.200.200.100:30000|
+|proxyInformation|No|string|Proxy information, supports http, https, socks5 types; If you are using no proxy, set this field to "LocalNetwork" and make sure the client network extension is enabled|socks5://AD00xx004:3000xxx0002@100.200.200.100:30000|
 |refreshUrl|No|string|Proxy refresh url|http://someaddr|
 |proxyQueryChannel|No|integer|Proxy detection channel, takes effect when using proxyInformation, 1-ip-api, 2-IP2Location, default is 2|2|
 |proxyNumber|No|integer|The serial number of the added proxy|1|
-|dynamicProxy|No|string|Saved dynamic proxy, can be set IPHTML/kookeey/Luminati(BrightData)/rolaip/Proxyma/DECODO/NodeMaven/kookeeyMobile|NodeMaven|
+|dynamicProxy|No|string|Saved dynamic proxy, can be set IPHTML/kookeey/Luminati(BrightData)/rolaip/Proxyma/DECODO/NodeMaven/kookeeyMobile/GProxyResidential|NodeMaven|
 |dynamicProxyLocation|No|string| Dynamic proxy country, required when specifying a dynamic proxy. Please refer to [the list of dynamic proxy country codes for possible values.](https://singapore-upgrade.geelark.com/apiResource/proxy-country.txt) | us |
 | mobileRegion | No | string | Cloud phone region. If not specified, it will follow the proxy. Please refer to [Cloud Phone Region List](https://singapore-upgrade.geelark.com/apiResource/region.txt) | USA-US |
 | mobileProvince | No | string | State. Only the United States is currently supported. Please refer to [State-City Mapping Table](https://singapore-upgrade.geelark.com/apiResource/timezone.json)| Alabama |
@@ -39,11 +51,16 @@
 |profileGroup|No|string|Group name, if it does not exist, create a new one automatically|myGroup|
 |profileTags|No|array[string]|Tag name, if it does not exist, create a new one automatically|Reference Request Example |
 |profileNote|No|string|Remark|remark|
-| surfaceBrandName | No | string | Mobile phone brand, obtain the value corresponding to the Android version from the [brand list API](https://open.geelark.com/api/phone-brand-list "brand list API"), and the brand model should be transmitted at the same time | samsung |
-| surfaceModelName | No | string | Mobile phone model, obtain the value corresponding to the Android version from the [brand list API](https://open.geelark.com/api/phone-brand-list "brand list API"), and the brand model should be transmitted at the same time | Galaxy S23 |
-| netType | No | integer | Networking. 0-Wi-Fi, 1-Mobile. Only supported on Android 12/Android 13/Android 15. Default to mobile network | 0 |
+| surfaceBrandName | No | string | Mobile phone brand, get from the [brand list API](https://open.geelark.com/api/phone-brand-list "brand list API") or [custom brand list API](https://open.geelark.com/api/phone-brand-teamList "custom brand list API"), and the brand model should be transmitted at the same time | samsung |
+| surfaceModelName | No | string | Mobile phone model, get from the [brand list API](https://open.geelark.com/api/phone-brand-list "brand list API") or [custom brand list API](https://open.geelark.com/api/phone-brand-teamList "custom brand list API"), and the brand model should be transmitted at the same time | Galaxy S23 |
+| isTeamBrand | No | bool | Whether it is the team brand model. If true, the brand model must also be passed. | true |
+| netType | No | integer | Networking. 0-Wi-Fi, 1-Mobile. Only supported on Andorid 12/Andorid 13/Andorid 14/Andorid 15/Andorid 16. Default to mobile network | 0 |
 | phoneNumber | No | string | Mobile phone number, automatically generated if empty | +66817806147 |
 | phoneName | No | string | Device name, automatically generated by default, not supported in Android 9/11. | myDevice |
+|wifiId|No|string|wifi name, limit: 16 characters|TP-link|
+| protocol | No | int | GProxy protocol type: 1 socks5，2 http. Default socks5 | 1 |
+|sessionType|No|integer|GProxy Session Type:  1  Sticky 2 Rotating, Default 1|1|
+|filterMode|No|integer|GProxy FilterMode:  0 MaxPoolSize 1 Quality  2 QualitySpeed 3 Speed, Default|1|
 
 
 
@@ -142,7 +159,7 @@
 
 ## Error Codes
 
-Below are specific error codes for this interface. For other error codes, please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Below are specific error codes for this interface. For other error codes, please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 | Error Code | Description |
 | --- | --- |

@@ -1,6 +1,6 @@
 ## Interface description
 
-Used to regroup environments and assign them to corresponding groups by ID.
+Used to regroup profiles and assign them to corresponding groups by ID.
 
 ## Request URL
 
@@ -9,6 +9,17 @@ Used to regroup environments and assign them to corresponding groups by ID.
 ## Request Method
 
 - POST
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request parameters
 
@@ -35,3 +46,7 @@ Used to regroup environments and assign them to corresponding groups by ID.
     "msg": "success",
 }
 ```
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

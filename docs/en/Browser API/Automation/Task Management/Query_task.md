@@ -7,6 +7,17 @@ Get browser task list
 - `http://localhost:40185/api/v1/browser/task/search`
 
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Request method
 
 
@@ -47,10 +58,10 @@ Get browser task list
 | Parameter Name | Type | Description |
 | --- | --- | --- |
 |id|string|Task ID|
-|eid|string|Environment ID|
+|eid|string|Profile ID|
 |name|string|Task Name|
 |remark|string|Task Remark|
-|serialName|string|Environment Name|
+|serialName|string|Profile Name|
 |status|integer|Task Status, 1-Waiting for Execution 2-Executing 3-Task Completed 4-Task Failed 7-Task Cancelled|
 |startAt|integer|Start Time, Second-level Timestamp|
 |finishAt|integer|End Time, Second-level Timestamp|
@@ -102,4 +113,8 @@ Get browser task list
 ## Error Code
 
 
-Please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Please refer to [Browser Error Codes](../../../Error%20Codes/Browser_Error_Codes.md).
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

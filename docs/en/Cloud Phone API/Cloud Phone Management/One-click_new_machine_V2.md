@@ -1,6 +1,6 @@
 ## API Description
 
-API: One click new machine V2.
+- Generate a new cloud phone, Applications and data will be cleared
 
 ## Request URL
 
@@ -30,6 +30,7 @@ Required headers:
 | keepPhoneNumber | No | bool | Preserve phone number, defaults to false, random phone number | true |
 | keepRegion | No | bool | Preserve region, defaults to false, follow proxy | true |
 | keepLanguage | No | bool | Preserve language, defaults to false, use English | true |
+| mobileType | No | string | Change mobile type:</br>Android 9</br>Android 10</br>Android 11</br> Android 12</br> Android 13</br>  Android 14</br>  Android 15</br>Android 16 | Android 10 |
 
 ## Request Example
 
@@ -51,7 +52,7 @@ Required headers:
 ## Error Codes
 
 
-Below are specific error codes for this interface. For other error codes, please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Below are specific error codes for this interface. For other error codes, please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).
 
 
 | Error Code | Description |

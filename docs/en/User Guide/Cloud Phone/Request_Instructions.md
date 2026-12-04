@@ -1,12 +1,15 @@
 Request Instructions
 --------------------
 
-* All API requests must be initiated using `POST`.
+* All API requests use the `POST` method.
 * All request bodies should be in `JSON` format. Please set the request header `Content-Type` to `application/json`.
-* There are two verification methods, including key verification and token verification.
-* Per API rate limit: 200 requests per minute, 24,000 requests per hour，After exceeding the limit, this API will be restricted for 2 hours, and it will be automatically unblocked after 2 hours.
+* There are two authentication methods, including API key authentication and token authentication.
+* Each API is limited to 200 requests per minute and 24,000 requests per hour. If the limit is exceeded, access to the API will be restricted for two hours and automatically restored afterward.
 
-### Token verification
+### Get Token, AppId, and API Key
+-Register and log in to the GeeLark client, then click on the GeeHub menu in the sidebar to get it
+
+### Token authentication
 
 When making a request, only carry the following request headers
 
@@ -15,7 +18,7 @@ When making a request, only carry the following request headers
 
 Response Instructions
 
-### Key verification
+### Key authentication
 
 #### Required Request Headers for Verification
 
@@ -66,10 +69,11 @@ When the response code is `200`, the response body will be in `JSON` format.
 * `40004`: Request parameter validation failed.
 * `40005`: Requested resource does not exist.
 * `40006`: Partial success in the request, applicable to batch APIs.
-* `40007`: Too many requests.The rate limit will be lifted in the next minute.
+* `40007`: Too many requests. The rate limit will be lifted in the next minute.
 * `40008`: Invalid pagination parameters.
 * `40009`: Batch processing completely failed.
 * `40011`: Only for paid user.
-* `41001`: Balance not enough.
-* `40012`: The api had expire, please use the new api.
-* `47002`: Too many concurrent requests. Please try again later.The rate limit will be lifted after two hours.
+* `41001`: Insufficient account balance.
+* `40012`: The token has been deprecated. Please use a new token.
+* `40014`: Authentication failed too many times; access is locked for two hours.
+* `47002`: The concurrency limit has been reached.

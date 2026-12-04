@@ -1,6 +1,6 @@
 ## API Description
 
-API: Get installed applications.
+Retrieve the list of applications installed on the cloud phone.
 
 ## Request URL
 
@@ -24,7 +24,7 @@ Required headers:
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| envId | Yes | string | Cloud phone environment ID | 123456654321 |
+| envId | Yes | string | Cloud phone profile ID | 123456654321 |
 | page | Yes | integer | Page number, minimum is 1 | 1 |
 | pageSize | Yes | integer | Number of items per page, minimum is 1, maximum is 100 | 10 |
 

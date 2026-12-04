@@ -14,6 +14,17 @@ Batch operation of applications on opened cloud phone
 - POST
 
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 
@@ -40,7 +51,7 @@ Startup
 Installation
 ```json
 {
-    "action" : 1,
+    "action" : 4,
     "groupIds" : ["595681312937911830"],
     "versionId": "1793552962140770305"
 }
@@ -76,4 +87,4 @@ Installation
 ## Error Codes
 
 
-Please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes).
+Please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md).

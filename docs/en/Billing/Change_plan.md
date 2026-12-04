@@ -1,6 +1,6 @@
 ## API Description
 
-API: Change plan.
+Upgrade the current plan. Downgrades must be completed in the GeeLark client.
 
 ## Request URL
 
@@ -24,10 +24,10 @@ Required headers:
 
 | Parameter | Required | Type | Description | Example |
 | ----------- | -------| -----------|----------- |--------- |
-| profilesId   | yes     |   string  | profiles id，it can be obtained through the 'get plan list' API | 497540679501610040 |
-|parallelsNum|yes|integer|the parallels number should be greater than or equal to the parallels number of the current plan| 1 |
-|monthlyRentalNum|yes|integer|the monthly rental number should be greater than or equal to the monthly rental number of the current plan| 1  |
-|days|no|integer| Parameter was required when the plan was expired, renewal duration：30/90/180/360 day| 30 |
+| profilesId   | yes     |   string  | Plan ID. Obtain it from Get Plan List. | 497540679501610040 |
+|parallelsNum|yes|integer| Number of parallel sessions; must be at least the current plan’s value. | 1 |
+|monthlyRentalNum|yes|integer|Number of monthly rental slots; must be at least the current plan’s value.| 1  |
+|days|no|integer| Required if the plan has expired. Allowed values: 30, 90, 180, or 360.| 30 |
 |promoCode|no|string|promo code| PromoCode |
 
 ## Request Example

@@ -27,6 +27,7 @@
 | id | 是 |string|云手机id |
 | title | 是 |string|标题，最多200字 |
 | video | 是 |[]string|视频，最多10个视频，上传视频请参考 [上传临时文件到GeeLark](https://open.geelark.cn/api/upload-getUrl)  |
+| needShareLink | 否 | bool | 是否需要获取分享链接，默认false |
 
 ## 请求示例
 

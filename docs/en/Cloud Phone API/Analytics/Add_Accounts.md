@@ -24,44 +24,51 @@ Required headers:
 
 | Parameter | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| channel | Yes | integer | Platform | 0: TikTok, 1: YouTube, 2: Instagram |
-| accountsData | Yes | array\[accountsData\] | Account information. The array supports up to 200 elements | See request example |
-
-### accountsData
-
-| Parameter | Required | Type | Description | Example |
-| --- | --- | --- | --- | --- |
-| account | Yes | string | Account name, maximum length 64 characters | See request example |
-| remark | No | string | Remark information | See request example |
+| channel | Yes | integer | Platform | 0: TikTok 1: YouTube 2: Instagram |
+| accountsData | Yes | array\[object\] | Account information list. A maximum of 200 accounts is supported per request | See the request example |
+| accountsData\[\].account | Yes | string | Platform account, up to 64 characters | myAccount |
+| accountsData\[\].remark | No | string | Remark | myRemark |
+| accountsData\[\].tagIds | No | array\[string\] | Data Assistant tag ID list. If omitted or an empty array is provided, no tags will be assigned; if a non-empty array is provided, the specified tags will be assigned to the account. Duplicate IDs are automatically removed, and a maximum of 20 tags is supported after deduplication. The tags must belong to the current team and must be Data Assistant tags | `["628384126517345281"]` |
 
 ## Request Example
 
 ```json
 {
-    "channel":0,
-    "accountsData": [
-        {
-            "account":"XXX",
-            "remark":"remark xxx"
-        }
-    ]
-}
+        "channel": 0,
+        "accountsData": [
+            {
+                "account": "account-a",
+                "remark": "remark-a",
+                "tagIds": [
+                    "628384126517345281",
+                    "628384126517345282"
+                ]
+            },
+            {
+                "account": "account-b",
+                "remark": "remark-b",
+                "tagIds": [
+                    "628384126517345283"
+                ]
+            }
+        ]
+    }
 ```
 
 ## Response Example
 
 ```json
 {
-	"traceId": "9D1A84D6A2A8F9A8A5CD9BA7B7E84281",
-	"code": 0,
-	"msg": "success",
-	"data": {
-    	"bizCode": 0,
-    	"successCount": 1,
-    	"failCount": 0,
-    	"repeatCount": 0
-	}
-}
+        "traceId": "9D1A84D6A2A8F9A8A5CD9BA7B7E84281",
+        "code": 0,
+        "msg": "success",
+        "data": {
+            "bizCode": 0,
+            "successCount": 2,
+            "failCount": 0,
+            "repeatCount": 0
+        }
+    }
 ```
 
 ## Response Data Description

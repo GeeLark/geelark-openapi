@@ -1,6 +1,6 @@
 ## API Description
 
-API: Set ADB Status.
+* Currently, ADB only supports Android 9,11,12,13 ,14, 15,16 devices.
 
 ## Request URL
 
@@ -24,7 +24,7 @@ Required headers:
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| ids | Yes | array\[string\] | Array of cloud phone environment IDs, maximum 200| Refer to request example |
+| ids | Yes | array\[string\] | Array of cloud phone profile IDs, maximum 200| Refer to request example |
 | open | Yes | bool | Open/Close | false |
 
 ## Request Example

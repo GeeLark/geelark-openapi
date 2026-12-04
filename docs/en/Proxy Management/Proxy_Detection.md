@@ -1,6 +1,6 @@
 ## API Description
 
-API: Proxy Detection.
+Proxy Detection API
 
 ## Request URL
 

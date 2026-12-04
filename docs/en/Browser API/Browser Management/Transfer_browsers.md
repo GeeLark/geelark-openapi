@@ -8,6 +8,17 @@ Transfer the browser to another team.
 - `http://localhost:40185/api/v1/browser/transfer`
 
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Request method
 
 
@@ -21,7 +32,7 @@ Transfer the browser to another team.
 | --- | --- | --- | --- | --- |
 | username | yes | string | Target user account | Anna@geelark.com |
 | envIds | yes | array[string] | Environment IDs to transfer. The maximum length of the array is 200. Entries exceeding 200 will be ignored. |["539893235657500146"]|
-| transferOption | no | array[string] | Optional transfer option parameters: name: environment name, proxy: proxy, tag: tag, remark: remark, files: files | [ "name","proxy", "tag","remark" ] |
+| transferOption | no | array[string] | Optional transfer option parameters: name: environment name, proxy: proxy, tag: tag, remark: remark, files: files, password: Saved passwords, bookmark：bookmark | [ "name","proxy", "tag","remark", "password","bookmark" ] |
 
 
 ## Request Example
@@ -65,7 +76,7 @@ Transfer the browser to another team.
 ## Error Code
 
 
-Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](../../Error%20Codes/Browser_Error_Codes.md).
 
 
 | Error Code | Description |
@@ -75,3 +86,7 @@ Below are specific error codes for this interface. For other error codes, please
 | 43027 | This browser cannot be transferred |
 | 40011 | The current user is not a paying user |
 | 43028 | The sub-user does not have permissions for this environment group |
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

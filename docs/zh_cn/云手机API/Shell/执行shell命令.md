@@ -1,7 +1,7 @@
 ## 接口说明
 在云手机上执行adb shell命令
 
-- 只支持`Android10`、`Andriod12`、`Andriod13`、`Andriod14`、`Andriod15`机型
+- 只支持`Android10`、`Andriod12`、`Andriod13`、`Andriod14`、`Andriod15`、`Andriod16`机型
 
 ## 请求URL
 

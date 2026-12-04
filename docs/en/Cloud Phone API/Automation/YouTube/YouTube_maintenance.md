@@ -29,7 +29,7 @@ Required headers:
 | scheduleAt | Yes | integer | Scheduled time (timestamp) |
 | id | Yes | string | Cloud phone ID |
 | browseVideoNum | Yes | integer | Estimated number of videos to browse, minimum 1, maximum 100 |
-| keyword | Yes | \[\]string | Keywords, up to 10, each keyword up to 150 characters |
+| keyword | No | \[\]string | Keywords, up to 10, each keyword up to 150 characters |
 
 ## Request Example
 
@@ -39,7 +39,6 @@ Required headers:
  "remark":"test remark",
  "scheduleAt": 1741846843,
  "id":"557536075321468390",
- "postAddress":"https://abc.com",
  "browseVideoNum": 10,
  "keyword": ["k1", "k2"]
 }
@@ -71,7 +70,7 @@ Required headers:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| taskId | string | Task ID — see Related APIs below; optional Webhook callback type `6` |
+| taskId | string | Task ID — poll with [Query task](../Task%20Management/Query_task.md) or [Task Detail](../Task%20Management/Task_Detail.md); optional Webhook callback type `6` |
 
 ## Related APIs
 

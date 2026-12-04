@@ -1,5 +1,5 @@
 ## API Description
-- Get the cloud phone device ID (please re-obtain the latest ID after one-click new phone), which corresponds to the cloud phone's unique hardware device ID, which is equivalent to the system's Andorid_ID. The App can bind to the cloud phone environment by obtaining this ID on the cloud phone. How to obtain the device ID on the App side:
+- Get the cloud phone device ID (please re-obtain the latest ID after one-click new phone), which corresponds to the cloud phone's unique hardware device ID, which is equivalent to the system's Andorid_ID. The App can bind to the cloud phone profile by obtaining this ID on the cloud phone. How to obtain the device ID on the App side:
 Android 13 system: execute the getprop ro.boot.serialno command through adb
 Other systems: execute the getprop ro.serialno command through adb
 
@@ -18,6 +18,17 @@ if(android.os.Build.VERSION.SDK_INT == 33){
 ## Request Method
 
 - POST
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
 
 ## Request Parameters
 
@@ -54,7 +65,7 @@ if(android.os.Build.VERSION.SDK_INT == 33){
 ## Error Codes
 
 
-The following are specific error codes for this API. For other error codes, please refer to [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes)
+The following are specific error codes for this API. For other error codes, please refer to [Cloud Phone Error Codes](../../Error%20Codes/Cloud_Phone_Error_Codes.md)
 
 
 | Error Code | Description |

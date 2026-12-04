@@ -10,6 +10,17 @@ The first request for searchAfter does not need to be passed. If the response's 
 
 - POST
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Cloud%20Phone/Request_Instructions.md))
+
 ## Request Parameters
 
 ### Query Parameters (Ignore if empty)
@@ -254,7 +265,7 @@ The first request for searchAfter does not need to be passed. If the response's 
 | 20901 | No delete button found |
 | 21001 | Top button not found |
 | 20267 | Custom error codes |
-| 29992 | Environment startup failed, please try clearing the cache. |
+| 29992 | Profile startup failed, please try clearing the cache. |
 | 29993 | System error, please restart the cloud phone and try again. |
 | 29994 | Network unstable, please try again later. |
 | 29995 | Currently unavailable; maintenance in progress |
@@ -330,4 +341,8 @@ The first request for searchAfter does not need to be passed. If the response's 
 Error Codes
 -----------
 
-For error codes, please refer to  [Cloud Phone Error Codes](https://open.geelark.com/api/cloud-phone-error-codes)
+For error codes, please refer to  [Cloud Phone Error Codes](../../../Error%20Codes/Cloud_Phone_Error_Codes.md)
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Cloud_Phone_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

@@ -6,6 +6,17 @@ Get browser custom task flow list
 
 - `http://localhost:40185/api/v1/browser/task/flow`
 
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../../User%20Guide/Browser/Request_Instructions.md))
+
 ## Request method
 
 
@@ -39,10 +50,10 @@ Get browser custom task flow list
 
 | Parameter Name | Type | Description |
 | --- | --- | --- |
-|total|integer|Total number of data points|
+|total|integer|Total number of records|
 |page|integer|Page number|
 |pageSize|integer|Page size|
-|list|array[Flow]|List of data points|
+|list|array[Flow]|List of records|
 
 ### Flow
 
@@ -80,4 +91,8 @@ Get browser custom task flow list
 
 
 
-Please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Please refer to [Browser Error Codes](../../../Error%20Codes/Browser_Error_Codes.md).
+
+## Error Codes
+
+See [error codes](../../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

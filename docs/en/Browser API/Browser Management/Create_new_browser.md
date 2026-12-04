@@ -1,7 +1,7 @@
 ## Interface Description
 
 
-Create a new browser, support configuration of platform account password and cookies, proxy ID and proxy information, fingerprint information, etc. After successful creation, the browser environment ID is returned.
+Create a browser profile with support for configuring platform credentials and cookies, proxy ID and proxy information, fingerprint settings, extension categories, and more. The profile ID is returned after successful creation.
 
 
 
@@ -10,6 +10,17 @@ Create a new browser, support configuration of platform account password and coo
 
 - `http://localhost:40185/api/v1/browser/create`
 
+
+
+## Authentication
+
+All requests are `POST` with `Content-Type: application/json`.
+
+Required headers:
+
+- `traceId`: Version 4 UUID (uppercase recommended)
+- **Token mode:** `Authorization: Bearer YOUR_API_TOKEN`
+- **Key mode:** `appId`, `traceId`, `ts`, `nonce`, `sign` (see [Request Instructions](../../User%20Guide/Browser/Request_Instructions.md))
 
 ## Request method
 
@@ -25,10 +36,11 @@ Create a new browser, support configuration of platform account password and coo
 
 | Parameter Name | Required | Type | Description | Example |
 | --- | --- | --- | --- | --- |
-| serialName | Yes | string | Environment name, up to 100 characters | myBrowser |
-| groupId | No | string | Environment group ID | 497548067550006541 |
-| tagIds | No | array[string] | Environment tag IDs | ["497548067550006541"] |
-| remark | No | string | Environment remark, up to 1500 characters | myRemark |
+| serialName | Yes | string | Profile name, up to 100 characters | myBrowser |
+| groupId | No | string | Profile group ID | 497548067550006541 |
+| extGroup | No | string | Extension category ID. If omitted or passed as an empty string, the team extensions will be used.See [Get Browser Extension Category List](https://open.geelark.com/api/browser-extgroup-list).   | 497548067550006541 |
+| tagIds | No | array[string] | Profile tag IDs | ["497548067550006541"] |
+| remark | No | string | Profile remark, up to 1500 characters | myRemark |
 | cookie | No | string | Cookie, supports JSON and Netscape formats | [{"domain":".example.com","expires":"2025-12-31T23:59:59Z","httpOnly":true,"name":"SESSION_ID","path":"/","sameSite":"Lax","secure":true,"value":"a1b2c3d4e5f67890abcdef1234567890"}] |
 | accountPlatform | No | string | Account platform. Only supports https://www.tiktok.com/ and https://www.facebook.com/ | https://www.tiktok.com/ |
 | accountUsername | No | string | Account username | myUser |
@@ -43,6 +55,7 @@ Create a new browser, support configuration of platform account password and coo
 | proxyId | No | string | Proxy ID, preferred | 497548067550006541 |
 | proxyConfig | No | BrowserApiAddProxy | Proxy information | See BrowserApiAddProxy |
 | browserStartArg | No | string | Startup parameters | -disable-popups |
+|browserKernelVer|No|string|Kernel version. You may select a kernel version via this API: [Query kernel](https://open.geelark.com/api/browser-get-kernel) Or fill in "auto" for automatic selection; leaving it blank also defaults to "auto"|"149"|
 
 
 ###  Simulation Configuration SimulateConfig
@@ -108,6 +121,8 @@ Create a new browser, support configuration of platform account password and coo
 | city | no | string | Dynamic proxy city | mobile |
 | useProxyCfg | no | bool | Whether to use the configured dynamic proxy. | true |
 | protocol | no | integer | Dynamic proxy protocol. 1 represents socks5, 2 represents http. | 1 |
+|sessionType|no|integer|GProxy Session Type:  1  Sticky 2 Rotating, Default 1|1|
+|filterMode|no|integer|GProxy FilterMode:  0 MaxPoolSize 1 Quality  2 QualitySpeed 3 Speed, Default|1|
 
 
 ### Proxy type id
@@ -121,6 +136,7 @@ Create a new browser, support configuration of platform account password and coo
 - `21` IPHTML Proxy
 - `22` kookeey Proxy
 - `23` Lumatuo Proxy
+- `30` GProxy Residential Proxies
 
 
 
@@ -131,6 +147,7 @@ Create a new browser, support configuration of platform account password and coo
 ```json
 {
     "serialName":"myBrowserName",
+	"extGroup": "497548067550006541",
     "browserOs":1,
     "proxyConfig":{
         "typeId":-1
@@ -221,7 +238,7 @@ Create a new browser, support configuration of platform account password and coo
 
 | Parameter Name | Type | Description |
 | --- | --- | --- |
-| id | string | Environment ID |
+| id | string | Profile ID |
 
 
 
@@ -229,16 +246,20 @@ Create a new browser, support configuration of platform account password and coo
 
 
 
-Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](https://open.geelark.com/api/browser-error-codes).
+Below are specific error codes for this interface. For other error codes, please refer to [Browser Error Codes](../../Error%20Codes/Browser_Error_Codes.md).
 
 
 
 | Error Code | Description |
 | --- | --- |
-| 44002 | The maximum number of package environments has been reached |
-| 44003 | The maximum number of user environments has been reached |
-| 44004 | The maximum number of environments created today has been reached |
+| 44002 | The maximum number of browser profiles allowed by the plan has been reached. |
+| 44003 | The maximum number of browser profiles created by a user has been reached. |
+| 44004 | The maximum number of daily browser profile creates has been reached. |
 | 45006 | Incorrect proxy information |
 | 45003 | Proxy not allowed |
 | 45004 | Proxy verification failed |
-| 43028 | The sub-user does not have permissions for this environment group |
+| 43028 | The sub-user does not have permissions for this profile group |
+
+## Error Codes
+
+See [error codes](../../Error%20Codes/Browser_Error_Codes.md). Endpoint-specific codes may also appear in the response `code` / `msg` fields.

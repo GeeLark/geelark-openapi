@@ -1,6 +1,6 @@
 ## API Description
 
-API: Upload files to the cloud phone.
+Upload files to the cloud phone.
 
 ## Request URL
 

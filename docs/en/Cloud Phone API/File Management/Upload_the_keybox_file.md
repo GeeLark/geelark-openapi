@@ -1,6 +1,6 @@
 ## API Description
 
-API: Upload the keybox file.
+Upload the keybox file and pass Google's integrity verification. This is currently only supported on Android 12/13/15. For Android 12/13, simply upload the keybox file. Android 15 requires the following additional steps:
 
 ## Request URL
 

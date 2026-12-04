@@ -1,6 +1,6 @@
 # Request Example
 
-## Token verification
+## Token authentication
 
 ```js
 const url = "https://openapi.geelark.com/open/v1/phone/list";
@@ -42,7 +42,7 @@ fetch(url, {
  });
 ```
 
-## Key verification
+## Key authentication
 
 ```js
 const CryptoJS = require("crypto-js");
