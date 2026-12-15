@@ -149,7 +149,7 @@ paths:
       description: 批量停止运行中的云手机
       operationId: stopCloudPhones
       requestBody:
-required: true
+        required: true
         content:
           application/json:
             schema:
@@ -1708,7 +1708,7 @@ required: true
                 $ref: '#/components/schemas/TaskResponse'
 
   # ==================== 计费 ====================
-  /pay/plan/list:
+  /pay/profiles/list:
     post:
       tags: [计费]
       summary: 获取套餐列表
@@ -1728,7 +1728,7 @@ required: true
               schema:
                 $ref: '#/components/schemas/PlanListResponse'
 
-  /pay/plan/current:
+  /pay/plan/info:
     post:
       tags: [计费]
       summary: 获取当前订阅
@@ -1768,7 +1768,7 @@ required: true
               schema:
                 $ref: '#/components/schemas/ApiResponse'
 
-  /pay/renew:
+  /pay/plan/continue:
     post:
       tags: [计费]
       summary: 续期套餐
@@ -1788,7 +1788,7 @@ required: true
               schema:
                 $ref: '#/components/schemas/ApiResponse'
 
-  /pay/balance:
+  /pay/wallet:
     post:
       tags: [计费]
       summary: 余额查询
@@ -1808,7 +1808,7 @@ required: true
               schema:
                 $ref: '#/components/schemas/BalanceResponse'
 
-  /pay/time/addon:
+  /pay/timeAddOn/buy:
     post:
       tags: [计费]
       summary: 购买时长插件
@@ -1847,7 +1847,7 @@ required: true
           content:
             application/json:
               schema:
-$ref: '#/components/schemas/ApiResponse'
+                $ref: '#/components/schemas/ApiResponse'
 
   /webhook/get:
     post:
@@ -2658,6 +2658,78 @@ components:
         accuracy:
           type: number
           default: 10
+
+    GetGpsResponse:
+      type: object
+      properties:
+        traceId:
+          type: string
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            totalAmount:
+              type: integer
+              description: 请求id总数
+            successAmount:
+              type: integer
+              description: 成功总数
+            failAmount:
+              type: integer
+              description: 失败总数
+            list:
+              type: array
+              description: gps信息
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: 云手机id
+                  latitude:
+                    type: number
+                  longitude:
+                    type: number
+                  bearing:
+                    type: number
+                    description: 方向角（度）
+                  speed:
+                    type: number
+                    description: 速度（米/秒）
+                  altitude:
+                    type: number
+                    description: 海拔（米）
+                  accuracy:
+                    type: number
+                    description: 定位精度（米）
+                  satellites:
+                    type: integer
+                  randomGps:
+                    type: object
+                    description: 随机GPS设置，未设置过时不返回
+                    properties:
+                      status:
+                        type: boolean
+                      radius:
+                        type: integer
+                      unit:
+                        type: string
+                        enum: [km, m]
+            failDetail:
+              type: array
+              description: 失败详情，全部成功时不返回
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  code:
+                    type: integer
+                  msg:
+                    type: string
 
     ModifyNetworkRequest:
       type: object
@@ -4063,16 +4135,27 @@ components:
           items:
             type: object
             properties:
-              planId:
+              id:
                 type: string
-              planName:
-                type: string
+                description: 套餐id
               price:
                 type: number
-              features:
-                type: array
-                items:
-                  type: string
+                description: 套餐一个月价格
+              level:
+                type: integer
+                description: 套餐等级 0Base 1Pro
+              envNum:
+                type: integer
+                description: 套餐环境数
+              freeTime:
+                type: integer
+                description: 套餐免费分钟数
+              openEnvNumOneDay:
+                type: integer
+                description: 每日打开数
+              createEnvNumOneDay:
+                type: integer
+                description: 每日创建数
 
     CurrentPlanResponse:
       type: object
@@ -4086,14 +4169,30 @@ components:
         data:
           type: object
           properties:
-            planId:
-              type: string
-            planName:
-              type: string
-            expireTime:
+            plan:
               type: integer
-            status:
+              description: "订阅类型: 0 Base, 1 Pro"
+            profiles:
               type: integer
+              description: 环境数
+            monthlyRental:
+              type: integer
+              description: 包月设备数
+            parallels:
+              type: integer
+              description: 并发数
+            expirationTime:
+              type: integer
+              description: 套餐到期时间
+            monthlyFee:
+              type: number
+              description: 月结费用
+            availableProfiles:
+              type: integer
+              description: 可用环境数
+            availableMonthlyRentals:
+              type: integer
+              description: 可用包月设备数
 
     ChangePlanRequest:
       type: object
@@ -4119,11 +4218,8 @@ components:
     RenewPlanRequest:
       type: object
       required:
-        - profilesId
         - days
       properties:
-        profilesId:
-          type: string
         days:
           type: integer
           enum: [30, 90, 180, 360]
@@ -4144,6 +4240,13 @@ components:
           properties:
             balance:
               type: number
+              description: 余额
+            giftMoney:
+              type: number
+              description: 赠送金
+            availableTimeAddOn:
+              type: integer
+              description: 时长包余额
 
     BuyTimeAddonRequest:
       type: object
@@ -4153,6 +4256,10 @@ components:
         minutes:
           type: integer
           description: 购买的分钟数
+          enum: [2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000]
+        promoCode:
+          type: string
+          description: 优惠码
 
     # ==================== Webhook ====================
     SetWebhookRequest:
@@ -4567,10 +4674,21 @@ components:
           type: string
           description: 错误消息
 
-    GlobalErrorCodes:
+    GlobalErrorCodeEntry:
       type: object
-      description: 适用于所有 API 的全局错误码
+      required: [code, description]
       properties:
+        code:
+          type: integer
+        description:
+          type: string
+
+    GlobalErrorCodes:
+      type: array
+      description: 适用于所有 API 的全局错误码（仅供参考）
+      items:
+        $ref: '#/components/schemas/GlobalErrorCodeEntry'
+      example:
         - code: 0
           description: 成功
         - code: 40000

@@ -946,7 +946,7 @@ paths:
 
   /material/tag/set:
     post:
-tags: [Library]
+      tags: [Library]
       summary: Set material tag
       description: Assign tags to materials
       operationId: setMaterialTag
@@ -1721,7 +1721,7 @@ tags: [Library]
                 $ref: '#/components/schemas/TaskResponse'
 
   # ==================== Billing ====================
-  /pay/plan/list:
+  /pay/profiles/list:
     post:
       tags: [Billing]
       summary: Get plan list
@@ -1741,7 +1741,7 @@ tags: [Library]
               schema:
                 $ref: '#/components/schemas/PlanListResponse'
 
-  /pay/plan/current:
+  /pay/plan/info:
     post:
       tags: [Billing]
       summary: Get current subscription
@@ -1781,7 +1781,7 @@ tags: [Library]
               schema:
                 $ref: '#/components/schemas/ApiResponse'
 
-  /pay/renew:
+  /pay/plan/continue:
     post:
       tags: [Billing]
       summary: Renew subscription
@@ -1801,7 +1801,7 @@ tags: [Library]
               schema:
                 $ref: '#/components/schemas/ApiResponse'
 
-  /pay/balance:
+  /pay/wallet:
     post:
       tags: [Billing]
       summary: Balance inquiry
@@ -1821,7 +1821,7 @@ tags: [Library]
               schema:
                 $ref: '#/components/schemas/BalanceResponse'
 
-  /pay/time/addon:
+  /pay/timeAddOn/buy:
     post:
       tags: [Billing]
       summary: Buy time add-on
@@ -2668,6 +2668,78 @@ components:
         accuracy:
           type: number
           default: 10
+
+    GetGpsResponse:
+      type: object
+      properties:
+        traceId:
+          type: string
+        code:
+          type: integer
+        msg:
+          type: string
+        data:
+          type: object
+          properties:
+            totalAmount:
+              type: integer
+              description: Total number of requested IDs
+            successAmount:
+              type: integer
+              description: Total number of successful requests
+            failAmount:
+              type: integer
+              description: Total number of failed requests
+            list:
+              type: array
+              description: GPS information
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    description: Cloud phone ID
+                  latitude:
+                    type: number
+                  longitude:
+                    type: number
+                  bearing:
+                    type: number
+                    description: Bearing (degrees)
+                  speed:
+                    type: number
+                    description: Speed (m/s)
+                  altitude:
+                    type: number
+                    description: Altitude (meters)
+                  accuracy:
+                    type: number
+                    description: Accuracy (meters)
+                  satellites:
+                    type: integer
+                  randomGps:
+                    type: object
+                    description: Random GPS settings, not returned if never set
+                    properties:
+                      status:
+                        type: boolean
+                      radius:
+                        type: integer
+                      unit:
+                        type: string
+                        enum: [km, m]
+            failDetail:
+              type: array
+              description: Failure details, not returned when all succeed
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  code:
+                    type: integer
+                  msg:
+                    type: string
 
     ModifyNetworkRequest:
       type: object
@@ -3539,7 +3611,7 @@ components:
           properties:
             status:
               type: integer
-country:
+            country:
               type: string
             city:
               type: string
@@ -4073,16 +4145,27 @@ country:
           items:
             type: object
             properties:
-              planId:
+              id:
                 type: string
-              planName:
-                type: string
+                description: Plan ID
               price:
                 type: number
-              features:
-                type: array
-                items:
-                  type: string
+                description: Monthly plan price
+              level:
+                type: integer
+                description: "Plan tier: 0 = Base; 1 = Pro"
+              envNum:
+                type: integer
+                description: Number of profiles included
+              freeTime:
+                type: integer
+                description: Bonus minutes included
+              openEnvNumOneDay:
+                type: integer
+                description: Maximum daily profile launches
+              createEnvNumOneDay:
+                type: integer
+                description: Maximum daily profile creates
 
     CurrentPlanResponse:
       type: object
@@ -4096,14 +4179,30 @@ country:
         data:
           type: object
           properties:
-            planId:
-              type: string
-            planName:
-              type: string
-            expireTime:
+            plan:
               type: integer
-            status:
+              description: "Subscription type: 0 = Base, 1 = Pro"
+            profiles:
               type: integer
+              description: Total number of profiles
+            monthlyRental:
+              type: integer
+              description: Number of monthly rental devices
+            parallels:
+              type: integer
+              description: Parallel limit for cloud phone profiles opened at the same time
+            expirationTime:
+              type: integer
+              description: Plan expiration timestamp
+            monthlyFee:
+              type: number
+              description: Monthly billing amount
+            availableProfiles:
+              type: integer
+              description: Number of available profiles
+            availableMonthlyRentals:
+              type: integer
+              description: Number of available monthly rental devices
 
     ChangePlanRequest:
       type: object
@@ -4129,11 +4228,8 @@ country:
     RenewPlanRequest:
       type: object
       required:
-        - profilesId
         - days
       properties:
-        profilesId:
-          type: string
         days:
           type: integer
           enum: [30, 90, 180, 360]
@@ -4154,6 +4250,13 @@ country:
           properties:
             balance:
               type: number
+              description: Balance
+            giftMoney:
+              type: number
+              description: Gifted amount
+            availableTimeAddOn:
+              type: integer
+              description: Remaining time add-on
 
     BuyTimeAddonRequest:
       type: object
@@ -4163,6 +4266,10 @@ country:
         minutes:
           type: integer
           description: Minutes to purchase
+          enum: [2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000, 5000000, 10000000]
+        promoCode:
+          type: string
+          description: Promo code
 
     # ==================== Webhook ====================
     SetWebhookRequest:

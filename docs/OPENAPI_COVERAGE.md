@@ -10,9 +10,9 @@
 | Paths in `docs/en/openapi.yaml` | 91 |
 | API Markdown pages (excl. guides & error codes) | 223 |
 | Paths documented in Markdown | 173 |
-| Paths in **both** OpenAPI and Markdown | 33 |
-| Paths in Markdown **only** (use Markdown as source of truth) | 140 |
-| Paths in OpenAPI **only** (may lack dedicated Markdown page) | 58 |
+| Paths in **both** OpenAPI and Markdown | 38 |
+| Paths in Markdown **only** (use Markdown as source of truth) | 135 |
+| Paths in OpenAPI **only** (may lack dedicated Markdown page) | 53 |
 
 ## Important
 
@@ -33,7 +33,12 @@
 | `/material/tag/create` | [docs/en/Cloud Phone API/Library/Create_tag.md](../docs/en/Cloud Phone API/Library/Create_tag.md) |
 | `/material/tag/search` | [docs/en/Cloud Phone API/Library/Search_material_tag.md](../docs/en/Cloud Phone API/Library/Search_material_tag.md) |
 | `/material/tag/set` | [docs/en/Cloud Phone API/Library/Set_material_tag.md](../docs/en/Cloud Phone API/Library/Set_material_tag.md) |
+| `/pay/plan/continue` | [docs/en/Billing/Renew_plan.md](../docs/en/Billing/Renew_plan.md) |
+| `/pay/plan/info` | [docs/en/Billing/Get_the_current_subscription_plan_information.md](../docs/en/Billing/Get_the_current_subscription_plan_information.md) |
 | `/pay/plan/upgrade` | [docs/en/Billing/Change_plan.md](../docs/en/Billing/Change_plan.md) |
+| `/pay/profiles/list` | [docs/en/Billing/Get_plan_list.md](../docs/en/Billing/Get_plan_list.md) |
+| `/pay/timeAddOn/buy` | [docs/en/Billing/Buy_Time_add-on.md](../docs/en/Billing/Buy_Time_add-on.md) |
+| `/pay/wallet` | [docs/en/Billing/Balance_Inquiry.md](../docs/en/Billing/Balance_Inquiry.md) |
 | `/phone/addNew` | [docs/en/Cloud Phone API/Cloud Phone Management/Create_new_V2.md](../docs/en/Cloud Phone API/Cloud Phone Management/Create_new_V2.md) |
 | `/phone/brand/list` | [docs/en/Cloud Phone API/Cloud Phone Management/List_of_cloud_mobile_phone_brands.md](../docs/en/Cloud Phone API/Cloud Phone Management/List_of_cloud_mobile_phone_brands.md) |
 | `/phone/clone` | [docs/en/Cloud Phone API/Cloud Phone Management/Clone_cloud_phone.md](../docs/en/Cloud Phone API/Cloud Phone Management/Clone_cloud_phone.md) |
@@ -103,12 +108,7 @@ Total: **140** endpoints.
 | `/material/getUploadUrl` | [docs/en/Cloud Phone API/Library/Upload_files_to_the_Library.md](../docs/en/Cloud Phone API/Library/Upload_files_to_the_Library.md) |
 | `/material/tag/del` | [docs/en/Cloud Phone API/Library/Delete_tag.md](../docs/en/Cloud Phone API/Library/Delete_tag.md) |
 | `/pay/gproxy/info` | [docs/en/Billing/GProxy_Info.md](../docs/en/Billing/GProxy_Info.md) |
-| `/pay/plan/continue` | [docs/en/Billing/Renew_plan.md](../docs/en/Billing/Renew_plan.md) |
-| `/pay/plan/info` | [docs/en/Billing/Get_the_current_subscription_plan_information.md](../docs/en/Billing/Get_the_current_subscription_plan_information.md) |
-| `/pay/profiles/list` | [docs/en/Billing/Get_plan_list.md](../docs/en/Billing/Get_plan_list.md) |
 | `/pay/proxies/buy` | [docs/en/Billing/Buy_GProxy_Traffic.md](../docs/en/Billing/Buy_GProxy_Traffic.md) |
-| `/pay/timeAddOn/buy` | [docs/en/Billing/Buy_Time_add-on.md](../docs/en/Billing/Buy_Time_add-on.md) |
-| `/pay/wallet` | [docs/en/Billing/Balance_Inquiry.md](../docs/en/Billing/Balance_Inquiry.md) |
 | `/phone/brand/teamList` | [docs/en/Cloud Phone API/Cloud Phone Management/List_of_cloud_phone_team_brands.md](../docs/en/Cloud Phone API/Cloud Phone Management/List_of_cloud_phone_team_brands.md) |
 | `/phone/customization` | [docs/en/Cloud Phone API/OEM_White Label/OEM_White_Label.md](../docs/en/Cloud Phone API/OEM_White Label/OEM_White_Label.md) |
 | `/phone/detail/update` | [docs/en/Cloud Phone API/Cloud Phone Management/Modify_cloud_phone_information.md](../docs/en/Cloud Phone API/Cloud Phone Management/Modify_cloud_phone_information.md) |
@@ -222,11 +222,6 @@ Total: **140** endpoints.
 | `/material/delete` |
 | `/material/tag/delete` |
 | `/material/temp/upload` |
-| `/pay/balance` |
-| `/pay/plan/current` |
-| `/pay/plan/list` |
-| `/pay/renew` |
-| `/pay/time/addon` |
 | `/phone/accessibility/hide` |
 | `/phone/adb/info` |
 | `/phone/adb/status/set` |
